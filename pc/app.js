@@ -1,0 +1,101 @@
+(function(){
+var PASS=SONG.pass;
+var KEY='pfpc'+SONG.id;
+var VP='?badge=0&autopause=0&title=0&byline=0&portrait=0';
+var LINE='https://lin.ee/Nd6pxlW';
+document.title=SONG.title+' — Piano Collection';
+
+function ok(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+function save(){try{localStorage.setItem(KEY,'1');}catch(e){}}
+
+function gate(){
+  document.body.innerHTML=
+  '<div class="wrap gate">'+
+  '<p class="lv">Piano Collection · '+SONG.title+'</p>'+
+  '<h1>ใส่รหัสเพลงนี้</h1>'+
+  '<p class="ask">ใส่รหัสที่ได้รับจากครูแฟ้ม ใส่ครั้งเดียวต่อเครื่อง ถ้าเปิดจากแอปอื่นหรือเครื่องอื่น ใส่รหัสเดิมได้เลย</p>'+
+  '<input id="pw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="พิมพ์รหัสที่นี่">'+
+  '<p class="err" id="err"></p>'+
+  '<button class="hw" id="go" style="width:100%;border:0;cursor:pointer;font-size:1rem">เข้าเรียน</button>'+
+  '<a class="ghost" style="margin-top:1.2rem" href="'+LINE+'">หารหัสไม่เจอ ทักครูแฟ้มทาง LINE</a>'+
+  '</div>';
+  var pw=document.getElementById('pw'),err=document.getElementById('err');
+  function go(){
+    if(pw.value.trim().toLowerCase()===PASS.toLowerCase()){save();build();}
+    else{err.textContent='รหัสไม่ถูกต้อง ลองดูอีกครั้งนะครับ';pw.value='';pw.focus();}
+  }
+  document.getElementById('go').onclick=go;
+  pw.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+  pw.focus();
+}
+
+function build(){
+document.body.innerHTML=
+'<button class="close" id="close" aria-label="ปิดเต็มจอ">&times;</button>'+
+'<div class="wrap">'+
+'<p class="lv">Piano Collection · '+SONG.lv+'</p>'+
+'<h1>'+SONG.title+'</h1>'+
+'<div class="player" id="box">'+
+'<div class="cue" id="cue"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path fill="#EFEBE2" fill-opacity=".9" fill-rule="evenodd" d="M50 0A50 50 0 1 0 50 100A50 50 0 1 0 50 0Z M39 29L73 50L39 71Z"/></svg></div></div>'+
+'<div class="expand"><button id="big">ขยายเต็มจอ</button></div>'+
+'<p class="now" id="now"></p>'+
+'<p class="hint">กดปุ่มเล่นตรงกลางจอเพื่อเริ่มเรียน<br>ถ้าคลิปขึ้นว่า Sorry ให้กดชื่อ EP นั้นอีกครั้ง</p>'+
+'<h2>โน้ตเพลง</h2>'+
+(SONG.notes?'<a class="ghost" href="'+SONG.notes+'" target="_blank" rel="noopener">ดาวน์โหลดโน้ต (Letter Name + Sheet Music)</a>'
+:'<a class="ghost" href="'+LINE+'">ขอไฟล์โน้ตทาง LINE</a>')+
+'<h2>คลิปสอน</h2><ol id="eps"></ol>'+
+'<a class="hw" href="'+LINE+'">ส่งการบ้านให้ครูตรวจทาง LINE</a>'+
+'</div>';
+var now=document.getElementById('now'),eps=document.getElementById('eps'),
+    cue=document.getElementById('cue'),box=document.getElementById('box');
+function hide(){cue.classList.add('gone');}
+window.addEventListener('blur',hide);
+box.addEventListener('pointerdown',hide);
+function mount(id){
+  var old=document.getElementById('pl');
+  if(old) old.parentNode.removeChild(old);
+  var f=document.createElement('iframe');
+  f.id='pl';
+  f.setAttribute('allow','fullscreen; picture-in-picture');
+  f.setAttribute('allowfullscreen','');
+  f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+  f.src='https://player.vimeo.com/video/'+id+VP;
+  f.addEventListener('load',function(){
+    setTimeout(function(){try{var vp=new Vimeo.Player(f);vp.on('play',hide);vp.disableTextTrack().catch(function(){});vp.on('play',function(){vp.disableTextTrack().catch(function(){});});}catch(e){}},300);
+  });
+  box.insertBefore(f,cue);
+}
+SONG.eps.forEach(function(e,i){
+  var li=document.createElement('li'),b=document.createElement('button');
+  b.innerHTML='<span class="num">'+e.n+'</span><span>'+e.t+'</span>';
+  b.onclick=function(){pick(i,true);};
+  li.appendChild(b); eps.appendChild(li);
+});
+function pick(i,click){
+  var e=SONG.eps[i];
+  mount(e.vm);
+  cue.classList.remove('gone');
+  now.textContent=e.n+' — '+e.t;
+  var bs=eps.querySelectorAll('button');
+  for(var j=0;j<bs.length;j++) bs[j].setAttribute('aria-current',j===i);
+  if(click) box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('big').onclick=function(){
+  var f=document.getElementById('pl');
+  function css(){box.classList.add('big');document.body.classList.add('locked');}
+  function vfs(){try{new Vimeo.Player(f).requestFullscreen().catch(css);}catch(e){css();}}
+  if(f&&f.requestFullscreen){f.requestFullscreen().catch(vfs);}
+  else if(f&&f.webkitRequestFullscreen){f.webkitRequestFullscreen();}
+  else vfs();
+};
+document.getElementById('close').onclick=function(){
+  box.classList.remove('big'); document.body.classList.remove('locked');
+};
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){box.classList.remove('big');document.body.classList.remove('locked');}
+});
+pick(0,false);
+}
+
+if(ok()) build(); else gate();
+})();
