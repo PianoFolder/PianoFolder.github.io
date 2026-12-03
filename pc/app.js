@@ -41,7 +41,9 @@ document.body.innerHTML=
 '<p class="now" id="now"></p>'+
 '<p class="hint">กดปุ่มเล่นตรงกลางจอเพื่อเริ่มเรียน<br>ถ้าคลิปขึ้นว่า Sorry ให้กดชื่อ EP นั้นอีกครั้ง</p>'+
 '<h2>โน้ตเพลง</h2>'+
-(SONG.notes?'<a class="ghost" href="'+SONG.notes+'" target="_blank" rel="noopener">ดาวน์โหลดโน้ต (Letter Name + Sheet Music)</a>'
+((SONG.letter||SONG.sheet)?
+ (SONG.letter?'<a class="ghost" href="'+SONG.letter+'" target="_blank" rel="noopener">ดาวน์โหลดโน้ต Letter Name</a>':'')+
+ (SONG.sheet?'<a class="ghost" style="margin-top:.6rem" href="'+SONG.sheet+'" target="_blank" rel="noopener">ดาวน์โหลดโน้ต Sheet Music</a>':'')
 :'<a class="ghost" href="'+LINE+'">ขอไฟล์โน้ตทาง LINE</a>')+
 '<h2>คลิปสอน</h2><ol id="eps"></ol>'+
 '<a class="hw" href="'+LINE+'">ส่งการบ้านให้ครูตรวจทาง LINE</a>'+
