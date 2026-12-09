@@ -1,0 +1,27 @@
+.ch{border:1px solid var(--line);border-radius:8px;background:#fff;margin:.8rem 0;overflow:hidden}
+.chh{width:100%;display:flex;gap:.8rem;align-items:center;padding:1rem 1rem;background:none;border:0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.chh .no{flex-shrink:0;font-size:.8rem;font-weight:600;color:var(--gold);min-width:3.6rem}
+.chh .tt{flex:1;font-weight:600;color:var(--deep);line-height:1.45}
+.chh .pg{flex-shrink:0;font-size:.8rem;color:#7A857C;background:#F1EEE6;border-radius:99px;padding:.15rem .6rem}
+.chh .pg.full{background:var(--sage);color:#fff}
+.chh .ar{flex-shrink:0;transition:transform .2s;color:#9AA39B}
+.ch.open .ar{transform:rotate(90deg)}
+.chb{display:none;border-top:1px solid var(--line)}
+.ch.open .chb{display:block}
+.it{border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it>button,.it>a{width:100%;display:flex;gap:.7rem;align-items:baseline;padding:.85rem 1rem;background:none;border:0;font:inherit;text-align:left;cursor:pointer;color:var(--ink);text-decoration:none}
+.it>button:hover,.it>a:hover{color:var(--sage)}
+.it .ic{flex-shrink:0;width:1.4rem;text-align:center;color:var(--sage)}
+.it.done .ic{color:var(--sage);font-weight:600}
+.it.cur>button{color:var(--sage);font-weight:600;background:#F6F8F4}
+.it.doc>a{color:var(--deep);font-weight:600}
+.it.doc .ic,.it.link .ic{color:var(--gold)}
+.pl{padding:.2rem 1rem 1rem;background:#F6F8F4}
+.pl .row{display:flex;gap:.6rem;margin-top:.7rem}
+.pl .row button{flex:1;padding:.75rem;border-radius:6px;font:inherit;font-size:.95rem;cursor:pointer;border:1px solid var(--sage);background:#fff;color:var(--deep);font-weight:600}
+.pl .row button.mark{background:var(--sage);color:#fff}
+.pl .row button.mark.on{background:#fff;color:var(--sage)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:-0.6rem 0 1rem;font-size:.9rem;color:#5B665D}
+.bar{height:6px;background:#E8E4DA;border-radius:99px;overflow:hidden;margin-bottom:1.4rem}
+.bar i{display:block;height:100%;background:var(--sage);width:0}
