@@ -1,4 +1,5 @@
 (function(){
+if(!window.Vimeo){var vs=document.createElement('script');vs.src='https://player.vimeo.com/api/player.js';document.head.appendChild(vs);}
 var LINE='https://lin.ee/Nd6pxlW', PK='pfk'+COURSE.id, DK='pfcdone'+COURSE.id, LK='pfclast'+COURSE.id;
 var VP='?badge=0&autopause=0&title=0&byline=0&portrait=0';
 document.title=COURSE.title+' — Piano Folder';
@@ -57,7 +58,8 @@ function build(D){
   document.querySelectorAll('.chh').forEach(function(b){b.onclick=function(){var ch=b.parentNode;ch.classList.toggle('open');if(ch.classList.contains('open'))ls(LK,ch.dataset.ci);};});
   pl.querySelector('#big').onclick=function(){var f=box.querySelector('iframe');if(!f)return;
     function css(){box.classList.add('big');document.body.classList.add('locked');}
-    if(f.requestFullscreen)f.requestFullscreen().catch(css);else if(f.webkitRequestFullscreen)f.webkitRequestFullscreen();else css();};
+    function vfs(){try{new Vimeo.Player(f).requestFullscreen().catch(css);}catch(e){css();}}
+    if(f.requestFullscreen)f.requestFullscreen().catch(vfs);else if(f.webkitRequestFullscreen)f.webkitRequestFullscreen();else vfs();};
   document.getElementById('close').onclick=function(){box.classList.remove('big');document.body.classList.remove('locked');};
   var last=parseInt(ls(LK)||'0',10),el=document.querySelector('.ch[data-ci="'+last+'"]')||document.querySelector('.ch');
   if(el)el.classList.add('open');
