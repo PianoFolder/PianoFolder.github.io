@@ -20,7 +20,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function build(D){
   var chs=D.chapters, total=0;
   chs.forEach(function(c){c.items.forEach(function(it){if(it.k==='V')total++;});});
-  var h='<button class="close" id="close" aria-label="ปิดเต็มจอ">&times;</button><div class="wrap">'+
+  var h='<button class="close" id="close" aria-label="ปิดเต็มจอ">&times;</button><div class="wrap"><a class="back" href="/learn/">‹ แฟ้มเพลงของฉัน</a>'+
     '<p class="lv">คอร์สเรียน Piano Folder</p><h1>'+esc(COURSE.title)+'</h1>'+
     '<div class="top"><span id="sum"></span><span>กดชื่อบทเพื่อเปิด</span></div><div class="bar"><i id="bar"></i></div>';
   chs.forEach(function(c,ci){

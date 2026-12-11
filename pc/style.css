@@ -40,3 +40,4 @@ ol li button[aria-current="true"]{color:var(--sage);font-weight:600}
 .expand button.mark.on{background:#fff;color:var(--sage)}
 .prog{font-size:.85rem;font-weight:400;color:#7A857C;margin-left:.4rem}
 ol li button.seen .num::after{content:" ✓";color:var(--sage)}
+.back{display:inline-block;font-size:.88rem;color:var(--sage);text-decoration:none;margin-bottom:.6rem}

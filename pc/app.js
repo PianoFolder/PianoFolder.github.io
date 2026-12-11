@@ -40,7 +40,7 @@ function gate(){
 function build(){
 document.body.innerHTML=
 '<button class="close" id="close" aria-label="ปิดเต็มจอ">&times;</button>'+
-'<div class="wrap">'+
+'<div class="wrap"><a class="back" href="/learn/">‹ แฟ้มเพลงของฉัน</a>'+
 '<p class="lv">Piano Collection · '+SONG.lv+'</p>'+
 '<h1>'+SONG.title+'</h1>'+
 '<div class="player" id="box">'+
