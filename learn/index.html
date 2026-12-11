@@ -19,30 +19,26 @@
 <p class="brand">MY PIANO FOLDER</p>
 <h1>แฟ้มเพลงของฉัน</h1>
 
-<section class="add">
-<label for="codes">วางรหัสเพลงที่ได้รับจากครูแฟ้ม</label>
-<textarea id="codes" rows="2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="PC091-xxxx (วางหลายรหัสพร้อมกันได้)"></textarea>
-<button class="hw" id="addbtn">เพิ่มเข้าแฟ้ม</button>
-<p class="msg" id="msg"></p>
-</section>
-
-<h2>เพลงในแฟ้ม <span class="cnt" id="cnt"></span></h2>
+<div id="findwrap"><input id="q" type="search" placeholder="ค้นหาเพลงในแฟ้ม" autocomplete="off"></div>
 <div id="mine"></div>
 
-<h2>ค้นหาเพลง</h2>
-<input id="q" type="search" placeholder="พิมพ์ชื่อเพลง" autocomplete="off">
-<div id="all"></div>
+<details class="add" id="add">
+<summary>＋ เพิ่มเพลงใหม่ (ใส่รหัสที่ได้รับ)</summary>
+<textarea id="codes" rows="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="วางรหัสที่ได้รับจากครูแฟ้ม เช่น PC091-xxxx (วางหลายรหัสพร้อมกันได้)"></textarea>
+<button class="hw" id="addbtn">เพิ่มเข้าแฟ้ม</button>
+<p class="msg" id="msg"></p>
+</details>
 
 <details class="tips">
-<summary>ใช้ iPhone / iPad อ่านตรงนี้</summary>
+<summary>ใช้ iPhone / iPad กดอ่านตรงนี้</summary>
 <p>iPhone จะลบรายชื่อเพลงในแฟ้ม ถ้าไม่ได้เปิดหน้านี้เกิน 7 วัน วิธีกันหาย:</p>
 <ol>
 <li>กด <b>คัดลอกรหัสทั้งหมด</b> ด้านล่าง แล้วเก็บไว้ในแชท LINE กับตัวเอง หรือในโน้ต ถ้ารายชื่อหาย วางกลับในช่องด้านบนครั้งเดียว ได้คืนครบทุกเพลง</li>
 <li>หรือเพิ่มหน้านี้ไว้ที่หน้าจอโฮม: เปิดใน Safari → กดปุ่มแชร์ ⤴ → <b>เพิ่มไปยังหน้าจอโฮม</b> แล้วเปิดจากไอคอนนั้นทุกครั้ง (ครั้งแรกให้วางรหัสทั้งหมดอีกรอบในไอคอนนั้น)</li>
 </ol>
 </details>
-<button class="ghost" id="copy" style="width:100%;margin-top:1rem;background:none;cursor:pointer;font:inherit">คัดลอกรหัสทั้งหมด</button>
-<a class="ghost" style="margin-top:.8rem" href="https://lin.ee/Nd6pxlW">ส่งการบ้าน / ซื้อเพลงเพิ่ม ทักครูแฟ้มทาง LINE</a>
+<button class="linkbtn" id="copy">คัดลอกรหัสทั้งหมด (เก็บสำรองไว้)</button>
+<a class="hw" style="margin-top:1.5rem" href="https://lin.ee/Nd6pxlW">ส่งการบ้านให้ครูตรวจทาง LINE</a>
 </div>
 <script src="/pc/crypt.js"></script>
 <script src="/learn/learn.js"></script>
