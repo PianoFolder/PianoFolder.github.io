@@ -7,15 +7,15 @@ document.title=SONG.title+' — Piano Collection';
 
 function ok(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
 function save(){try{localStorage.setItem(KEY,'1');}catch(e){}}
-function getpw(){try{return localStorage.getItem(PK)||'';}catch(e){return '';}}
-function savepw(v){try{localStorage.setItem(PK,v.trim().toLowerCase());}catch(e){}}
+function getpw(){return PFKEY.get(PK);}
+function savepw(v){PFKEY.set(PK,v.trim().toLowerCase());}
 
 function gate(){
   document.body.innerHTML=
   '<div class="wrap gate">'+
   '<p class="lv">Piano Collection · '+SONG.title+'</p>'+
   '<h1>ใส่รหัสเพลงนี้</h1>'+
-  '<p class="ask">ใส่รหัสที่ได้รับจากครูแฟ้ม ใส่ครั้งเดียวต่อเครื่อง ถ้าเปิดจากแอปอื่นหรือเครื่องอื่น ใส่รหัสเดิมได้เลย</p>'+
+  ''+PFINAPP()+'<p class="ask">ใส่รหัสที่ได้รับจากครูแฟ้ม ใส่ครั้งเดียวต่อเครื่อง ถ้าเปิดจากแอปอื่นหรือเครื่องอื่น ใส่รหัสเดิมได้เลย</p>'+
   '<input id="pw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="พิมพ์รหัสที่นี่">'+
   '<p class="err" id="err"></p>'+
   '<button class="hw" id="go" style="width:100%;border:0;cursor:pointer;font-size:1rem">เข้าเรียน</button>'+
@@ -124,7 +124,7 @@ pick(0,false);
 
 if(SONG.enc){
   var hk=(location.hash.match(/[#&]k=([^&]+)/)||[])[1];hk=hk?decodeURIComponent(hk):'';
-  var sp=getpw(),tries=[hk,sp].filter(function(x,i,a){return x&&a.indexOf(x)===i;});
+  var sp=getpw(),tries=[sp].filter(function(x,i,a){return x&&a.indexOf(x)===i;});
   (function next(){
     var k=tries.shift();if(!k){gate();return;}
     PFDEC(k,SONG.enc).then(function(d){if(d){savepw(k);Object.assign(SONG,d);build();}else next();});

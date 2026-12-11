@@ -7,13 +7,13 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorag
 var done={};try{done=JSON.parse(ls(DK)||'{}')||{};}catch(e){}
 function gate(){
   document.body.innerHTML='<div class="wrap gate"><p class="lv">คอร์สเรียน · '+COURSE.title+'</p><h1>ใส่รหัสคอร์สนี้</h1>'+
-  '<p class="ask">ใส่รหัสที่ได้รับจากครูแฟ้ม ใส่ครั้งเดียวต่อเครื่อง ถ้าเปิดจากแอปอื่นหรือเครื่องอื่น ใส่รหัสเดิมได้เลย</p>'+
+  ''+PFINAPP()+'<p class="ask">ใส่รหัสที่ได้รับจากครูแฟ้ม ใส่ครั้งเดียวต่อเครื่อง ถ้าเปิดจากแอปอื่นหรือเครื่องอื่น ใส่รหัสเดิมได้เลย</p>'+
   '<input id="pw" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="พิมพ์รหัสที่นี่">'+
   '<p class="err" id="err"></p><button class="hw" id="go" style="width:100%;border:0;cursor:pointer;font-size:1rem">เข้าเรียน</button>'+
   '<a class="ghost" style="margin-top:1.2rem" href="'+LINE+'">หารหัสไม่เจอ ทักครูแฟ้มทาง LINE</a></div>';
   var pw=document.getElementById('pw'),err=document.getElementById('err');
   async function go(){err.textContent='กำลังเปิด...';var d=await PFDEC(pw.value,COURSE.enc);
-    if(d){ls(PK,pw.value.trim().toLowerCase());build(d);}else{err.textContent='รหัสไม่ถูกต้อง ลองดูอีกครั้งนะครับ';pw.value='';pw.focus();}}
+    if(d){PFKEY.set(PK,pw.value.trim().toLowerCase());build(d);}else{err.textContent='รหัสไม่ถูกต้อง ลองดูอีกครั้งนะครับ';pw.value='';pw.focus();}}
   document.getElementById('go').onclick=go;pw.addEventListener('keydown',function(e){if(e.key==='Enter')go();});pw.focus();
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -66,9 +66,9 @@ function build(D){
   refresh();
 }
 var hk=(location.hash.match(/[#&]k=([^&]+)/)||[])[1];hk=hk?decodeURIComponent(hk):'';
-var tries=[hk,ls(PK)].filter(function(x,i,a){return x&&a.indexOf(x)===i;});
+var tries=[PFKEY.get(PK)].filter(function(x,i,a){return x&&a.indexOf(x)===i;});
 (function next(){
   var k=tries.shift();if(!k){gate();return;}
-  PFDEC(k,COURSE.enc).then(function(d){if(d){ls(PK,k.trim().toLowerCase());build(d);}else next();});
+  PFDEC(k,COURSE.enc).then(function(d){if(d){PFKEY.set(PK,k.trim().toLowerCase());build(d);}else next();});
 })();
 })();

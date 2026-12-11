@@ -17,3 +17,14 @@ window.PFDEC=async function(pw,E){
     return JSON.parse(new TextDecoder().decode(out));
   }catch(e){return null;}
 };
+// จำรหัสหลายที่ (localStorage + cookie 400 วัน) และขอให้เบราว์เซอร์ไม่ลบข้อมูลเว็บนี้
+window.PFKEY={
+  get:function(k){var v='';try{v=localStorage.getItem(k)||'';}catch(e){}
+    if(!v){var m=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]*)'));if(m)v=decodeURIComponent(m[1]);}
+    if(v)PFKEY.set(k,v);return v;},
+  set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}
+    try{document.cookie=k+'='+encodeURIComponent(v)+'; Max-Age=34560000; Path=/; SameSite=Lax; Secure';}catch(e){}
+    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}},
+  inapp:function(){var u=navigator.userAgent||'';return /\bLine\//i.test(u)?'LINE':(/FBAN|FBAV|FB_IAB|Instagram/i.test(u)?'Facebook':'');}
+};
+window.PFINAPP=function(){var a=PFKEY.inapp();return a?'<p class="err" style="margin:.2rem 0 1rem">ตอนนี้เปิดอยู่ในแอป '+a+' ซึ่งจะลืมรหัสทุกครั้งที่ปิด กดปุ่ม ⋯ หรือ ⤴ มุมจอ แล้วเลือก "เปิดในเบราว์เซอร์" (Safari / Chrome) จะใส่รหัสแค่ครั้งเดียว</p>':'';};
