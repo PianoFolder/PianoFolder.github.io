@@ -123,8 +123,11 @@ pick(0,false);
 }
 
 if(SONG.enc){
-  var sp=getpw();
-  if(sp) PFDEC(sp,SONG.enc).then(function(d){if(d){Object.assign(SONG,d);build();}else gate();});
-  else gate();
+  var hk=(location.hash.match(/[#&]k=([^&]+)/)||[])[1];hk=hk?decodeURIComponent(hk):'';
+  var sp=getpw(),tries=[hk,sp].filter(function(x,i,a){return x&&a.indexOf(x)===i;});
+  (function next(){
+    var k=tries.shift();if(!k){gate();return;}
+    PFDEC(k,SONG.enc).then(function(d){if(d){savepw(k);Object.assign(SONG,d);build();}else next();});
+  })();
 }else if(ok()) build(); else gate();
 })();

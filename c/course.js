@@ -65,6 +65,10 @@ function build(D){
   if(el)el.classList.add('open');
   refresh();
 }
-var sp=ls(PK);
-if(sp)PFDEC(sp,COURSE.enc).then(function(d){if(d)build(d);else gate();});else gate();
+var hk=(location.hash.match(/[#&]k=([^&]+)/)||[])[1];hk=hk?decodeURIComponent(hk):'';
+var tries=[hk,ls(PK)].filter(function(x,i,a){return x&&a.indexOf(x)===i;});
+(function next(){
+  var k=tries.shift();if(!k){gate();return;}
+  PFDEC(k,COURSE.enc).then(function(d){if(d){ls(PK,k.trim().toLowerCase());build(d);}else next();});
+})();
 })();
