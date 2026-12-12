@@ -28,9 +28,12 @@ window.PFKEY={
   inapp:function(){var u=navigator.userAgent||'';return /\bLine\//i.test(u)?'LINE':(/FBAN|FBAV|FB_IAB|Instagram/i.test(u)?'Facebook':'');}
 };
 window.PFINAPP=function(){var a=PFKEY.inapp();if(!a)return '';
-  var u=location.href.replace(/[?&]openExternalBrowser=1/,''),ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua),and=/Android/.test(ua),go='';
-  if(ios)go='<a class="hw" style="margin:.6rem 0" href="x-safari-'+u+'">เปิดใน Safari</a>';
-  else if(and)go='<a class="hw" style="margin:.6rem 0" href="intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;end">เปิดในเบราว์เซอร์</a>';
+  var u=location.href.replace(/[?&]openExternalBrowser=1/,'').replace(/#.*$/,''),ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua),and=/Android/.test(ua),line=a==='LINE',go='',how='';
+  var btn='display:block;text-align:center;margin:.6rem 0 0;padding:.85rem;border-radius:6px;background:#6f8f78;color:#fff;font-weight:700;text-decoration:none';
+  if(line)go='<a style="'+btn+'" href="'+u+(u.indexOf('?')<0?'?':'&')+'openExternalBrowser=1">เปิดในเบราว์เซอร์</a>';
+  else if(and)go='<a style="'+btn+'" href="intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;end">เปิดในเบราว์เซอร์</a>';
+  if(ios&&!line){how='<p style="margin:.6rem 0 0;font-size:1.05rem;line-height:1.6"><b>กดปุ่ม ⋯ มุมขวาบนของจอ</b> แล้วเลือก <b>"เปิดใน Safari"</b> หรือ <b>"เปิดในเบราว์เซอร์"</b></p>';
+    setTimeout(function(){if(document.getElementById('pfarrow'))return;var ar=document.createElement('div');ar.id='pfarrow';ar.textContent='กด ⋯ ด้านบนนี้ ↗';ar.setAttribute('style','position:fixed;top:8px;right:10px;z-index:99;background:#c0392b;color:#fff;font-weight:700;padding:.45rem .8rem;border-radius:999px;font-size:.95rem;box-shadow:0 2px 8px rgba(0,0,0,.25)');document.body.appendChild(ar);},0);}
   window.PFCOPYURL=function(b){var d=function(){b.textContent='คัดลอกลิงก์แล้ว ✓ ไปวางใน Safari หรือ Chrome';};if(navigator.clipboard)navigator.clipboard.writeText(u).then(d,function(){prompt('คัดลอกลิงก์นี้',u);});else prompt('คัดลอกลิงก์นี้',u);};
-  return '<div style="border:2px solid #c0392b;border-radius:8px;padding:.9rem 1rem;margin:.2rem 0 1.2rem;background:#FDF1EF"><p class="err" style="margin:0 0 .4rem"><b>ตอนนี้เปิดอยู่ในแอป '+a+'</b> ซึ่งจะลืมรหัสทุกครั้งที่ปิด กดปุ่มด้านล่างเพื่อเปิดในเบราว์เซอร์ จะใส่รหัสแค่ครั้งเดียว</p>'+go+
-  '<button type="button" style="margin:.4rem 0 0;width:100%;padding:.7rem;border:1px solid #c0392b;border-radius:6px;background:#fff;color:#8a2b20;font:inherit;font-size:.9rem;cursor:pointer" onclick="PFCOPYURL(this)">ถ้าปุ่มด้านบนไม่ได้ผล กดคัดลอกลิงก์ แล้วไปวางใน Safari / Chrome</button></div>';};
+  return '<div style="border:2px solid #c0392b;border-radius:8px;padding:.9rem 1rem;margin:.2rem 0 1.2rem;background:#FDF1EF"><p class="err" style="margin:0"><b>ตอนนี้เปิดอยู่ในแอป '+a+'</b> ซึ่งจะลืมรหัสทุกครั้งที่ปิด ให้เปิดในเบราว์เซอร์ก่อน จะใส่รหัสแค่ครั้งเดียว</p>'+how+go+
+  '<button type="button" style="margin:.6rem 0 0;width:100%;padding:.7rem;border:1px solid #c0392b;border-radius:6px;background:#fff;color:#8a2b20;font:inherit;font-size:.9rem;cursor:pointer" onclick="PFCOPYURL(this)">หรือกดคัดลอกลิงก์ แล้วไปวางใน Safari / Chrome</button></div>';};
