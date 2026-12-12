@@ -41,3 +41,5 @@ ol li button[aria-current="true"]{color:var(--sage);font-weight:600}
 .prog{font-size:.85rem;font-weight:400;color:#7A857C;margin-left:.4rem}
 ol li button.seen .num::after{content:" ✓";color:var(--sage)}
 .back{display:inline-block;font-size:.88rem;color:var(--sage);text-decoration:none;margin-bottom:.6rem}
+.expand button#loop.on{border-color:var(--sage);color:var(--sage);font-weight:600;background:#EEF3EE}
+.expand button{flex:1 1 0;padding:.65rem .3rem;white-space:nowrap}

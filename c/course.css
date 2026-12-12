@@ -25,3 +25,5 @@
 .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:-0.6rem 0 1rem;font-size:.9rem;color:#5B665D}
 .bar{height:6px;background:#E8E4DA;border-radius:99px;overflow:hidden;margin-bottom:1.4rem}
 .bar i{display:block;height:100%;background:var(--sage);width:0}
+.pl .row button#loop.on{background:#EEF3EE;color:var(--sage)}
+@media(max-width:420px){.pl .row button{font-size:.85rem;padding:.7rem .3rem}}

@@ -1,7 +1,9 @@
 (function(){
 var PASS=SONG.pass||'';
 var KEY='pfpc'+SONG.id, PK='pfk'+SONG.id;
-var VP='?badge=0&autopause=0&title=0&byline=0&portrait=0';
+var VP0='?badge=0&autopause=0&title=0&byline=0&portrait=0';
+function LOOP(){try{return localStorage.getItem('pfloop')==='1';}catch(e){return false;}}
+var VP=VP0+(LOOP()?'&loop=1':'');
 var LINE='https://lin.ee/Nd6pxlW';
 document.title=SONG.title+' — Piano Collection';
 
@@ -45,7 +47,7 @@ document.body.innerHTML=
 '<h1>'+SONG.title+'</h1>'+
 '<div class="player" id="box">'+
 '<div class="cue" id="cue"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path fill="#EFEBE2" fill-opacity=".9" fill-rule="evenodd" d="M50 0A50 50 0 1 0 50 100A50 50 0 1 0 50 0Z M39 29L73 50L39 71Z"/></svg></div></div>'+
-'<div class="expand"><button id="mark" class="mark">ดูจบแล้ว ✓</button><button id="big">ขยายเต็มจอ</button></div>'+
+'<div class="expand"><button id="loop">🔁 เล่นวนซ้ำ</button><button id="mark" class="mark">ดูจบแล้ว ✓</button><button id="big">ขยายเต็มจอ</button></div>'+
 '<p class="now" id="now"></p>'+
 '<p class="hint">กดปุ่มเล่นตรงกลางจอเพื่อเริ่มเรียน<br>ถ้าคลิปขึ้นว่า Sorry ให้กดชื่อ EP นั้นอีกครั้ง</p>'+
 '<h2>โน้ตเพลง</h2>'+
@@ -69,7 +71,7 @@ function mount(id){
   f.setAttribute('allow','fullscreen; picture-in-picture');
   f.setAttribute('allowfullscreen','');
   f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
-  f.src='https://player.vimeo.com/video/'+id+VP;
+  f.src='https://player.vimeo.com/video/'+id+VP0+(LOOP()?'&loop=1':'');
   f.addEventListener('load',function(){
     setTimeout(function(){try{var vp=new Vimeo.Player(f);vp.on('play',hide);vp.disableTextTrack().catch(function(){});vp.on('play',function(){vp.disableTextTrack().catch(function(){});});}catch(e){}},300);
   });
@@ -105,6 +107,10 @@ function pick(i,click){
   marks();
   if(click) box.scrollIntoView({behavior:'smooth',block:'start'});
 }
+function loopUI(){var b=document.getElementById('loop'),on=LOOP();b.classList.toggle('on',on);b.textContent=on?'🔁 วนซ้ำ: เปิด':'🔁 เล่นวนซ้ำ';}
+document.getElementById('loop').onclick=function(){var on=!LOOP();try{localStorage.setItem('pfloop',on?'1':'0');}catch(e){}
+  loopUI();var f=document.getElementById('pl');try{if(f)new Vimeo.Player(f).setLoop(on).catch(function(){});}catch(e){}};
+loopUI();
 document.getElementById('big').onclick=function(){
   var f=document.getElementById('pl');
   function css(){box.classList.add('big');document.body.classList.add('locked');}

@@ -41,6 +41,17 @@ function addCodes(){
     msg.textContent=(ok.length?'เพิ่มเข้าแฟ้มแล้ว: '+ok.join(', '):'')+(bad.length?(ok.length?' · ':'')+'รหัสไม่ถูกต้อง: '+bad.join(', '):'');
   });
 }
+$('inapp').innerHTML=PFINAPP();
+function brw(u){var r=[['Line/','แอป LINE'],['FBAN|FBAV|FB_IAB','แอป Facebook'],['Instagram','แอป Instagram'],['CriOS','Chrome'],['FxiOS','Firefox'],['EdgiOS|EdgA','Edge'],['SamsungBrowser','Samsung Internet'],['MiuiBrowser','Mi Browser'],['HuaweiBrowser','Huawei Browser'],['OPR|Opera','Opera'],['Chrome','Chrome'],['Safari','Safari']];
+  for(var i=0;i<r.length;i++)if(new RegExp(r[i][0]).test(u))return r[i][1];return '?';}
+function diag(){var u=navigator.userAgent||'',L=[],ok='ไม่ได้';
+  try{localStorage.setItem('pft','1');ok=localStorage.getItem('pft')==='1'?'ได้':'ไม่ได้';localStorage.removeItem('pft');}catch(e){}
+  var nl=0,nc=(document.cookie.match(/(?:^|; )pfk/g)||[]).length;try{for(var i=0;i<localStorage.length;i++)if(/^pfk/.test(localStorage.key(i)))nl++;}catch(e){}
+  var dev=/iPhone|iPad/.test(u)?'iPhone/iPad iOS '+((u.match(/OS (\d+)_/)||[])[1]||'?'):(/Android/.test(u)?'Android '+((u.match(/Android ([\d.]+)/)||[])[1]||'?'):'คอม');
+  L.push('เครื่อง: '+dev,'เปิดด้วย: '+brw(u),'เปิดจากไอคอนหน้าจอโฮม: '+(matchMedia('(display-mode: standalone)').matches?'ใช่':'ไม่ใช่'),'บันทึกข้อมูลได้: '+ok,'รหัสที่จำไว้: '+nl+' / '+nc,'เวลา: '+new Date().toLocaleString('th-TH'));
+  var put=function(){$('dg').textContent=L.join('\n')+'\n\n'+u;};put();
+  if(navigator.storage&&navigator.storage.estimate)Promise.all([navigator.storage.estimate(),navigator.storage.persisted?navigator.storage.persisted():Promise.resolve('?')]).then(function(a){L.splice(5,0,'พื้นที่: '+Math.round((a[0].quota||0)/1048576)+' MB · ล็อกไว้: '+(a[1]===true?'ใช่':'ไม่'));put();}).catch(function(){});}
+$('diag').addEventListener('toggle',function(){if($('diag').open)diag();});
 $('addbtn').onclick=addCodes;
 $('q').addEventListener('input',function(){renderMine();});
 $('copy').onclick=function(){

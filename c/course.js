@@ -1,7 +1,9 @@
 (function(){
 if(!window.Vimeo){var vs=document.createElement('script');vs.src='https://player.vimeo.com/api/player.js';document.head.appendChild(vs);}
 var LINE='https://lin.ee/Nd6pxlW', PK='pfk'+COURSE.id, DK='pfcdone'+COURSE.id, LK='pfclast'+COURSE.id;
-var VP='?badge=0&autopause=0&title=0&byline=0&portrait=0';
+var VP0='?badge=0&autopause=0&title=0&byline=0&portrait=0';
+function LOOP(){try{return localStorage.getItem('pfloop')==='1';}catch(e){return false;}}
+var VP=VP0+(LOOP()?'&loop=1':'');
 document.title=COURSE.title+' — Piano Folder';
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 var done={};try{done=JSON.parse(ls(DK)||'{}')||{};}catch(e){}
@@ -35,7 +37,7 @@ function build(D){
   h+='<a class="hw" href="'+LINE+'">ส่งการบ้านให้ครูตรวจทาง LINE</a></div>';
   document.body.innerHTML=h;
   var pl=document.createElement('div');pl.className='pl';
-  pl.innerHTML='<div class="player" id="box"></div><div class="row"><button id="big">ขยายเต็มจอ</button><button class="mark" id="mark">ดูจบแล้ว ✓</button></div>';
+  pl.innerHTML='<div class="player" id="box"></div><div class="row"><button id="loop">🔁 เล่นวนซ้ำ</button><button id="big">ขยายเต็มจอ</button><button class="mark" id="mark">ดูจบแล้ว ✓</button></div>';
   var box=pl.querySelector('#box'),mark=pl.querySelector('#mark'),cur=null;
   function refresh(){
     var n=0;
@@ -50,12 +52,14 @@ function build(D){
   }
   function play(it){
     if(cur)cur.classList.remove('cur');cur=it;it.classList.add('cur');it.appendChild(pl);
-    box.innerHTML='<iframe src="https://player.vimeo.com/video/'+it.dataset.vm+VP+'" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    box.innerHTML='<iframe src="https://player.vimeo.com/video/'+it.dataset.vm+VP0+(LOOP()?'&loop=1':'')+'" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     refresh();it.scrollIntoView({behavior:'smooth',block:'start'});
   }
   mark.onclick=function(){if(!cur)return;var k=cur.dataset.vm;if(done[k])delete done[k];else done[k]=1;ls(DK,JSON.stringify(done));refresh();};
   document.querySelectorAll('.it.vid>button').forEach(function(b){b.onclick=function(){var it=b.parentNode;if(cur===it){it.classList.remove('cur');pl.remove();box.innerHTML='';cur=null;}else play(it);};});
   document.querySelectorAll('.chh').forEach(function(b){b.onclick=function(){var ch=b.parentNode;ch.classList.toggle('open');if(ch.classList.contains('open'))ls(LK,ch.dataset.ci);};});
+  var lb=pl.querySelector('#loop');function loopUI(){var on=LOOP();lb.classList.toggle('on',on);lb.textContent=on?'🔁 วนซ้ำ: เปิด':'🔁 เล่นวนซ้ำ';}
+  lb.onclick=function(){var on=!LOOP();try{localStorage.setItem('pfloop',on?'1':'0');}catch(e){}loopUI();var f=box.querySelector('iframe');try{if(f&&window.Vimeo)new Vimeo.Player(f).setLoop(on).catch(function(){});}catch(e){}};loopUI();
   pl.querySelector('#big').onclick=function(){var f=box.querySelector('iframe');if(!f)return;
     function css(){box.classList.add('big');document.body.classList.add('locked');}
     function vfs(){try{new Vimeo.Player(f).requestFullscreen().catch(css);}catch(e){css();}}
