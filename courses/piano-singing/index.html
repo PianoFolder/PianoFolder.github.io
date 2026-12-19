@@ -367,7 +367,7 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
       <div class="fact"><b>🎼 <span class="ph">วิธีการเล่นคอร์ด</span><wbr><span class="ph">ในรูปแบบต่าง&nbsp;ๆ</span></b><p><span class="ph">เพื่อสร้างความน่าสนใจ</span><wbr><span class="ph">ให้กับเพลง</span></p></div>
       <div class="fact"><b>🔎 <span class="ph">หาคอร์ดเพลง</span><wbr><span class="ph">แบบที่มืออาชีพทำ</span></b><p><span class="ph">เรียนจบแล้ว</span> <span class="ph">หาคอร์ดเพลงที่อยากเล่นต่อ</span><wbr><span class="ph">ได้เอง</span></p></div>
       <div class="fact"><b>📱 <span class="ph">ส่งการบ้าน</span> <span class="ph">ครูแฟ้มตรวจให้</span></b><p><span class="ph">ถ่ายคลิปตอนเล่นและร้อง</span><wbr><span class="ph">ส่งมาทาง</span> LINE <span class="ph">ไม่ต้องรอเล่นจบเพลง</span> <span class="ph">ส่งทีละท่อนได้เลย</span> <span class="ph">ติดตรงไหน</span> <span class="ph">ปรึกษาครูแฟ้มได้ฟรี</span></p></div>
-      <div class="fact"><b>🔒 <span class="ph">เรียนได้ตลอด</span> <span class="ph">ไม่มีวันหมดอายุ</span></b><p><span class="ph">เรียนในกลุ่ม</span> Facebook <span class="ph">ส่วนตัว</span> <span class="ph">ดูได้เฉพาะนักเรียน</span> <span class="ph">จะเรียนที่ไหน</span> <span class="ph">เมื่อไหร่ก็ได้</span></p></div>
+      <div class="fact"><b>🔒 <span class="ph">เรียนได้ตลอด</span> <span class="ph">ไม่มีวันหมดอายุ</span></b><p><span class="ph">เรียนบนเว็บ</span> pianofolder.com <span class="ph">ด้วยรหัสของคุณ</span> <span class="ph">ดูได้เฉพาะนักเรียน</span> <span class="ph">จะเรียนที่ไหน</span> <span class="ph">เมื่อไหร่ก็ได้</span></p></div>
     </div>
     <div class="need">
       <p><strong><span class="ph">สิ่งที่ต้องมี:</span></strong> <span class="ph">เปียโนหรือคีย์บอร์ด</span> <span class="ph">ใช้ได้ทั้ง</span> <span class="ph">61&nbsp;และ&nbsp;88&nbsp;คีย์</span> <span class="ph">มือถือหรือแท็บเล็ต</span><wbr><span class="ph">ไว้ดูคลิป</span> <span class="ph">และสมุดกับปากกา</span></p>
@@ -412,7 +412,7 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
         <ol class="steps">
           <li><span class="ph">คัดลอกเลขบัญชี</span> <span class="ph">แล้วโอนตามยอดด้านบน</span></li>
           <li><span class="ph">กดปุ่มสีเขียว</span> LINE <span class="ph">จะเปิด</span><wbr><span class="ph">พร้อมข้อความสมัครเรียน</span> <span class="ph">กดส่งได้เลย</span></li>
-          <li><span class="ph">ส่งสลิปต่อในแชทเดียวกัน</span> <span class="ph">ทีมครูแฟ้ม</span><wbr><span class="ph">ส่งลิงก์เข้ากลุ่มเรียนให้ครับ</span></li>
+          <li><span class="ph">ส่งสลิปต่อในแชทเดียวกัน</span> <span class="ph">ทีมครูแฟ้ม</span><wbr><span class="ph">ส่งลิงก์เข้าเรียนและรหัสให้ครับ</span></li>
         </ol>
         <div class="acct" id="acct"></div>
         <a class="btn btn--line btn--block" id="orderBtn" href="#" target="_blank" rel="noopener">ส่งใบสมัครทาง LINE</a>
@@ -547,7 +547,7 @@ $('duoP').textContent = fmt(DUO.price);
 $('duoFull').textContent = fmt(DUO.full);
 $('duoBtn').href = lineMsg('สมัครเรียนแพ็กคู่ Basic Piano และ เล่นเปียโน + ร้องเพลง\nยอดโอน ' + fmt(DUO.price));
 $('basicKeyLink').href = lineMsg(BASIC_KEY);
-$('basicKeyLink').dataset.step3 = 'ส่งชื่อ Facebook ที่ใช้ในกลุ่ม Basic Piano ต่อในแชทนั้น';
+$('basicKeyLink').dataset.step3 = 'ส่งชื่อที่ใช้สมัครคอร์ส Basic Piano (หรือชื่อ Facebook ในกลุ่ม Basic) ต่อในแชทนั้น';
 
 function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2200); }
 $('copyBtn').onclick = () => {
