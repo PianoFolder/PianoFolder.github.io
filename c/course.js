@@ -30,7 +30,7 @@ function build(D){
     c.items.forEach(function(it,ii){
       if(it.k==='V')h+='<div class="it vid" data-vm="'+it.vm+'"><button><span class="ic">▶</span><span>'+esc(it.t)+'</span></button></div>';
       else if(it.k==='F')h+='<div class="it doc"><a href="'+esc(it.url)+'" target="_blank" rel="noopener"><span class="ic">⤓</span><span>'+esc(it.t)+'</span></a></div>';
-      else if(it.k==='L')h+='<div class="it link"><a href="'+esc(it.url)+'" target="_blank" rel="noopener"><span class="ic">♫</span><span>'+esc(it.t)+' (เปิด YouTube)</span></a></div>';
+      else if(it.k==='L')h+='<div class="it link"><a href="'+esc(it.url)+'" target="_blank" rel="noopener"><span class="ic">♫</span><span>'+esc(it.t)+(/youtu/.test(it.url)?' (เปิด YouTube)':' (เปิดเว็บ)')+'</span></a></div>';
     });
     h+='</div></div>';
   });
