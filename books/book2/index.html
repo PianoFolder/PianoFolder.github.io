@@ -626,7 +626,7 @@ function renderPhase(){
   $('setbox').innerHTML = '<b class="h">🎁 เซ็ตคู่ “รู้งี้...เล่นเปียโนได้นานแล้ว” + “ปลดล็อกเปียโน 2 มือ” + คอร์ส Piano Collection ฟรี 1 เพลง</b>' +
     'สำหรับคนที่ยังไม่มีพื้นฐาน เริ่มจากพื้นฐานใน “รู้งี้...เล่นเปียโนได้นานแล้ว” ต่อด้วยการเล่นสองมือ แล้วเลือกเพลงที่ชอบจาก Piano Collection ได้อีก 1 เพลง (มูลค่า ' + fmt(GIFT) + ')<br>' +
     '<span class="pr">' + fmt(priceOf('set')) + '</span><s>' + (promo ? 'ปกติ ' + fmt(PRICE.set.reg) : 'มูลค่ารวม ' + fmt(SET_VALUE)) + '</s>' + (promo ? ' <span class="fine">ราคา' + PROMO.name + ' ถึง ' + thDate(P1) + '</span>' : '') + (pre ? ' <span class="fine">ราคาพรีเซลถึง ' + thDate(T1) + '</span>' : '') +
-    '<br><a href="#order" data-pick="set" style="font-weight:700">เลือกเซ็ตคู่ ↓</a>';
+    '<br><a href="#order" data-pick="set" style="font-weight:700">เลือกเซ็ตคู่ ↓</a> · <a href="/books/set/">ดูรายละเอียดเซ็ตคู่</a>';
   document.querySelectorAll('[data-pick]').forEach(a => a.onclick = () => { kind = a.dataset.pick; qty = 1; render(); });
   render(); tick();
 }
