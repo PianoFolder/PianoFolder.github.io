@@ -555,7 +555,9 @@ const PRICE = {
   b2:  { pre: 990,  reg: 1290 },   // เล่ม 2
   set: { pre: 1590, reg: 1790 }    // เซ็ตคู่ เล่ม 1 + เล่ม 2 (ซื้อแยกรวม 790 + 1,290 = 2,080)
 };
-PRICE.ebook = { pre: 990, reg: 990 };  // E-Book เล่ม 2 ราคาเดียว 990 ไม่ลด (อ่านผ่านลิงก์ เหมือนเล่ม 1)
+PRICE.ebook = { pre: 990, reg: 990 };
+/* โปรปีใหม่: เซ็ตคู่ลดราคาเฉพาะช่วงนี้ หมดเวลาแล้วกลับเป็น PRICE.set.reg เอง */
+const PROMO = { start: '2026-12-26T00:00:00+07:00', end: '2027-01-04T23:59:59+07:00', set: 1590, name: 'โปรปีใหม่' };  // E-Book เล่ม 2 ราคาเดียว 990 ไม่ลด (อ่านผ่านลิงก์ เหมือนเล่ม 1)
 const GIFT  = 490;                 // ของแถมเซ็ตคู่: คอร์ส Piano Collection ฟรี 1 เพลง
 const SET_VALUE = 790 + 1290 + GIFT;  // มูลค่ารวมเซ็ตคู่ (ใช้โชว์ขีดฆ่า) = 2,570
 const SHIP  = 'ส่งฟรี';
@@ -579,6 +581,9 @@ const testNow = location.protocol === 'file:' ? new URLSearchParams(location.sea
 const offset = testNow ? Date.parse(testNow) - Date.now() : 0;
 const now = () => Date.now() + offset;
 const phaseAt = t => t < T0 ? 'before' : t <= T1 ? 'pre' : 'after';
+const P0 = Date.parse(PROMO.start), P1 = Date.parse(PROMO.end);
+const promoAt = t => t >= P0 && t <= P1;
+let promo = promoAt(now());
 
 function cdHTML(ms){
   ms = Math.max(0, ms); const s = Math.floor(ms/1000);
@@ -587,7 +592,7 @@ function cdHTML(ms){
 }
 
 let phase = phaseAt(now()), kind = 'b2', qty = 1;
-const priceOf = k => phase === 'after' ? PRICE[k].reg : PRICE[k].pre;   // ก่อนเปิดพรีเซลโชว์ราคาพรีเซลไว้ล่วงหน้า
+const priceOf = k => (k === 'set' && promo) ? PROMO.set : phase === 'after' ? PRICE[k].reg : PRICE[k].pre;   // ก่อนเปิดพรีเซลโชว์ราคาพรีเซลไว้ล่วงหน้า
 
 function renderPhase(){
   const pre = phase === 'pre', before = phase === 'before';
@@ -596,6 +601,7 @@ function renderPhase(){
   const bar = $('bar');
   bar.hidden = phase === 'after';
   if (before) bar.innerHTML = '🎉 เปิดพรีเซล <b>' + thDate(T0) + '</b> ราคาพิเศษ <b>' + fmt(PRICE.b2.pre) + '</b> · อีก <span class="cd" data-cd></span>';
+  if (phase === 'after' && promo) { bar.hidden = false; const nw = x => '<span class="nowrap">' + x + '</span>'; bar.innerHTML = '🎁 ' + nw(PROMO.name + ' เซ็ตคู่ 2 เล่ม <b>' + fmt(PROMO.set) + '</b>') + ' ' + nw('(ปกติ ' + fmt(PRICE.set.reg) + ')') + ' ' + nw('ส่งฟรี') + ' ' + nw('แถม Piano Collection 1 เพลง') + ' ' + nw('ถึง ' + thDate(P1)); }
   if (pre) bar.innerHTML = '🎉 ราคาพรีเซล <b>' + fmt(PRICE.b2.pre) + '</b> ถึง ' + thDate(T1) + ' เท่านั้น · เหลือ <span class="cd" data-cd></span>';
 
   const save = PRICE.b2.reg - PRICE.b2.pre;
@@ -615,11 +621,11 @@ function renderPhase(){
   $('soonPrice').textContent = fmt(PRICE.b2.pre); $('soonReg').textContent = 'ปกติ ' + fmt(PRICE.b2.reg);
   $('fB2').textContent = fmt(priceOf('b2')); $('fSet').textContent = fmt(priceOf('set'));
   $('sB2').textContent = pre ? 'ปกติ ' + fmt(PRICE.b2.reg) : '';
-  $('sSet').textContent = 'มูลค่า ' + fmt(SET_VALUE);
+  $('sSet').textContent = promo ? 'ปกติ ' + fmt(PRICE.set.reg) : 'มูลค่า ' + fmt(SET_VALUE);
   $('fEbook').textContent = fmt(priceOf('ebook'));
   $('setbox').innerHTML = '<b class="h">🎁 เซ็ตคู่ “รู้งี้...เล่นเปียโนได้นานแล้ว” + “ปลดล็อกเปียโน 2 มือ” + คอร์ส Piano Collection ฟรี 1 เพลง</b>' +
     'สำหรับคนที่ยังไม่มีพื้นฐาน เริ่มจากพื้นฐานใน “รู้งี้...เล่นเปียโนได้นานแล้ว” ต่อด้วยการเล่นสองมือ แล้วเลือกเพลงที่ชอบจาก Piano Collection ได้อีก 1 เพลง (มูลค่า ' + fmt(GIFT) + ')<br>' +
-    '<span class="pr">' + fmt(priceOf('set')) + '</span><s>มูลค่ารวม ' + fmt(SET_VALUE) + '</s>' + (pre ? ' <span class="fine">ราคาพรีเซลถึง ' + thDate(T1) + '</span>' : '') +
+    '<span class="pr">' + fmt(priceOf('set')) + '</span><s>' + (promo ? 'ปกติ ' + fmt(PRICE.set.reg) : 'มูลค่ารวม ' + fmt(SET_VALUE)) + '</s>' + (promo ? ' <span class="fine">ราคา' + PROMO.name + ' ถึง ' + thDate(P1) + '</span>' : '') + (pre ? ' <span class="fine">ราคาพรีเซลถึง ' + thDate(T1) + '</span>' : '') +
     '<br><a href="#order" data-pick="set" style="font-weight:700">เลือกเซ็ตคู่ ↓</a>';
   document.querySelectorAll('[data-pick]').forEach(a => a.onclick = () => { kind = a.dataset.pick; qty = 1; render(); });
   render(); tick();
@@ -680,7 +686,7 @@ function orderMsg(f){
   const pre = phase === 'pre', eb = kind === 'ebook', total = priceOf(kind) * qty;
   const head = eb ? 'สั่งซื้อ E-Book ' + BOOK
     : (pre ? 'สั่งจอง (พรีเซล) ' : 'สั่งซื้อ ') + (kind === 'set'
-      ? 'เซ็ตคู่ รู้งี้...เล่นเปียโนได้นานแล้ว + ' + BOOK + ' (+ คอร์ส Piano Collection ฟรี 1 เพลง) ' + qty + ' ชุด'
+      ? 'เซ็ตคู่ รู้งี้...เล่นเปียโนได้นานแล้ว + ' + BOOK + ' (+ คอร์ส Piano Collection ฟรี 1 เพลง) ' + qty + ' ชุด' + (promo ? ' [' + PROMO.name + ']' : '')
       : 'หนังสือ ' + BOOK + ' (เล่มจริง) ' + qty + ' เล่ม');
   return head + '\nเลขออเดอร์: ' + orderId + '\nยอดโอน ' + fmt(total) + (eb ? '' : ' (' + SHIP + ')') +
     '\n\nชื่อ: ' + f.name + (f.phone ? '\nโทร: ' + f.phone : '') + (eb ? '' : '\nที่อยู่: ' + f.address + ' ' + f.zip) +
@@ -702,7 +708,7 @@ $('orderBtn').addEventListener('click', e => {
   }
   $('oid').hidden = false; $('oid').textContent = 'เลขออเดอร์ของคุณ: ' + orderId;
   if (ORDER_URL) {
-    const item = eb ? BOOK + ' (E-Book)' : kind === 'set' ? 'เซ็ตคู่ รู้งี้...เล่นเปียโนได้นานแล้ว + ปลดล็อกเปียโน 2 มือ' : BOOK + ' (เล่มจริง)';
+    const item = eb ? BOOK + ' (E-Book)' : kind === 'set' ? 'เซ็ตคู่ รู้งี้...เล่นเปียโนได้นานแล้ว + ปลดล็อกเปียโน 2 มือ' + (promo ? ' [' + PROMO.name + ']' : '') : BOOK + ' (เล่มจริง)';
     try { fetch(ORDER_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ id: orderId, item, qty, total, name: f.name, phone: f.phone, address: eb ? '' : f.address, zip: eb ? '' : f.zip }) }); } catch (_) {}
   }
@@ -711,7 +717,7 @@ $('orderBtn').addEventListener('click', e => {
 
 function tick(){
   const t = now(), ph = phaseAt(t);
-  if (ph !== phase) { phase = ph; renderPhase(); return; }
+  if (ph !== phase || promoAt(t) !== promo) { phase = ph; promo = promoAt(t); renderPhase(); return; }
   const target = phase === 'before' ? T0 : T1;
   document.querySelectorAll('[data-cd]').forEach(el => el.innerHTML = cdHTML(target - t));
 }
