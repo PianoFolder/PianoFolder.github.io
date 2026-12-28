@@ -5,7 +5,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 function key(id){return PFKEY.get('pfk'+id);}
 function doneCount(s){try{var d=JSON.parse(localStorage.getItem((s.course?'pfcdone':'pfpcdone')+s.id)||'{}');return Object.keys(d).length;}catch(e){return 0;}}
 function norm(t){return String(t).toLowerCase().replace(/[\s\-_.()\[\]'’]/g,'');}
-function codeId(c){var m=c.match(/^(pc\d{3}|basic)-/i);return m?m[1].toUpperCase():'';}
+function codeId(c){var m=c.match(/^(pc\d{3}|basic|sing)-/i);if(!m)return '';var p=m[1].toUpperCase();return p==='SING'?'PIANOSING':p;}
 function pretty(c){var i=c.indexOf('-');return c.slice(0,i).toUpperCase()+c.slice(i);}
 var encCache={};
 function getEnc(s){
@@ -29,7 +29,7 @@ function renderMine(){
   $('mine').innerHTML=mine.length?(list.length?list.map(function(s){return row(s,true);}).join(''):'<p class="empty">ไม่พบเพลงนี้ในแฟ้ม</p>'):'<p class="empty">ยังไม่มีเพลงในแฟ้ม วางรหัสที่ได้รับจากครูแฟ้มด้านล่างได้เลยครับ</p>';
 }
 function addCodes(){
-  var raw=$('codes').value,codes=(raw.match(/(pc\d{3}|basic)-[a-z0-9]{4}/gi)||[]);
+  var raw=$('codes').value,codes=(raw.match(/(pc\d{3}|basic|sing)-[a-z0-9]{4}/gi)||[]);
   var msg=$('msg');msg.className='msg';
   if(!codes.length){msg.className='msg bad';msg.textContent='ไม่พบรหัสในข้อความ รหัสหน้าตาแบบนี้ครับ PC091-xxxx';return;}
   msg.textContent='กำลังตรวจรหัส...';
