@@ -568,6 +568,29 @@ function drawNY(){
   $('duoBtn').href = lineMsg('สมัครเรียนแพ็กคู่ Basic Piano และ เล่นเปียโน + ร้องเพลง\nยอดโอน ' + fmt(DUO.price) + tag);
 }
 drawNY(); setInterval(drawNY, 60000);
+/* จดออเดอร์จากเว็บ: กดปุ่ม LINE แล้วส่งแถวเข้าแท็บ "รอยืนยัน" ในชีต Piano Folder — ยอดขาย (ครูติ๊กจ่ายแล้วจึงนับยอด) */
+const WEB_LOG = 'https://script.google.com/macros/s/AKfycbz1EOYRPzCSY2t6JvHWHvfTlQqNLmvzMF2KHKjoR1YvMRwoEvZ1Mdam5IKjII0pVJwl3A/exec';
+const webIds = {};
+function logOrder(btnId, info, keyword){            // keyword = true: ข้อความต้องเป็นคีย์เวิร์ดล้วน ห้ามเติมเลขออเดอร์
+  const btn = document.getElementById(btnId);
+  btn.addEventListener('click', () => {
+    try {
+      const o = info(), sig = JSON.stringify(o), first = !webIds[sig];
+      if (first) { const d = new Date(Date.now() + 7*3600e3).toISOString(), c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        webIds[sig] = 'W-' + d.slice(5,7) + d.slice(8,10) + '-' + Array.from({length:4}, () => c[Math.floor(Math.random()*c.length)]).join(''); }
+      const id = webIds[sig];
+      if (!keyword) {
+        const i = btn.href.indexOf('/?') + 2, m = decodeURIComponent(btn.href.slice(i));
+        if (!m.includes('เลขออเดอร์')) { const l = m.split('\n'); l.splice(1, 0, 'เลขออเดอร์: ' + id); btn.href = btn.href.slice(0, i) + encodeURIComponent(l.join('\n')); }
+        if (btn.dataset.qr && !btn.dataset.qr.includes('W-')) btn.dataset.qr = id + ' ' + btn.dataset.qr;
+      }
+      if (first && location.hostname === 'pianofolder.com') fetch(WEB_LOG, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ id }, o)) }).catch(() => {});
+    } catch (_) {}
+  });
+}
+logOrder('orderBtn', () => ({ product: 'Basic Piano', total: PRICE.full, items: '', promo: nyOn() ? 'คอร์สแถมเพลงปีใหม่' : 'ไม่ใช่โปร' }));
+logOrder('ownerBtn', () => ({ product: 'Basic Piano', total: PRICE.owner, items: 'ราคาคนมีหนังสือ (PF1BASIC)', promo: 'ไม่ใช่โปร', book: 'รู้งี้...เล่นเปียโนได้นานแล้ว' }), true);
+logOrder('duoBtn', () => ({ product: 'Basic Piano, เปียโน + ร้องเพลง', total: DUO.price, items: 'แพ็กคู่ 2 คอร์ส', promo: nyOn() ? 'คอร์สแถมเพลงปีใหม่' : 'ไม่ใช่โปร' }));
 
 function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2200); }
 $('copyBtn').onclick = () => {
