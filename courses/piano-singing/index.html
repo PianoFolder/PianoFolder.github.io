@@ -246,11 +246,16 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
 @media (max-width:520px){.duo .btn{width:100%}}
 .choose{margin-top:.7rem!important;color:var(--c-ink);line-height:1.8}
 .songlist{font-size:var(--fs-small);color:var(--c-ink-soft);margin:0;line-height:1.9}
+/* โปรปีใหม่: แสดงเฉพาะช่วงโปร (สคริปต์เปิด/ปิดเอง) */
+[data-ny][hidden],[data-ny-off][hidden]{display:none!important}
+.ny{background:#FFF8E6;border:1px solid #F2D48A;border-radius:14px;padding:.6rem .9rem;margin:0 0 1rem;font-size:.95rem;line-height:1.6}
+.ny b{color:#8A6A1F}
 </style>
 </head>
 <body>
 
-<div class="topbar"><span class="ph">เรียนได้ไม่มีวันหมดอายุ</span> · <b><span class="ph">ครูแฟ้มตรวจการบ้านให้</span></b></div>
+<div class="topbar" data-ny hidden>🎁 <span class="nowrap">โปรปีใหม่ ถึง 4 ม.ค.</span> <span class="nowrap">สมัครเรียน</span> <b><span class="nowrap">แถมคอร์ส Piano Collection</span> <span class="nowrap">ฟรี 1 เพลง</span></b></div>
+<div class="topbar" data-ny-off><span class="ph">เรียนได้ไม่มีวันหมดอายุ</span> · <b><span class="ph">ครูแฟ้มตรวจการบ้านให้</span></b></div>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><span aria-hidden="true">←</span> Piano Folder</a>
@@ -272,6 +277,7 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
         <div class="pchip"><b id="pFull"></b><span><span class="ph">คอร์สเต็ม</span> · <span class="ph">เรียนได้</span><wbr><span class="ph">ไม่มีวันหมดอายุ</span></span></div>
         <div class="pchip pchip--sun"><b id="pOwner"></b><span><span class="ph">มีหนังสือ</span> <span class="ph">รู้งี้...</span><wbr><span class="ph">เล่นเปียโนได้นานแล้ว</span><br><span class="ph">เล่มจริงหรือ</span> E-Book</span></div>
       </div>
+      <p class="ny" data-ny hidden>🎁 <b>โปรปีใหม่ ถึง 4 ม.ค.</b> <span class="nowrap">สมัครคอร์สนี้</span> <span class="nowrap">แถมคอร์ส Piano Collection</span> <span class="nowrap">ฟรี 1 เพลง</span> <span class="nowrap">(มูลค่า ฿490)</span> <span class="nowrap">เลือกเพลงได้เอง</span></p>
       <div class="cta">
         <a class="btn" href="#order">สมัครเรียน</a>
         <a class="btn btn--quiet" href="#songs">ดูตัวอย่างเพลง</a>
@@ -409,6 +415,7 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
         <h3><span class="ph">โอนตรงกับครูแฟ้ม</span></h3>
         <p class="pnote"><span class="ph">มีหนังสือ</span> <span class="ph">รู้งี้...</span><wbr><span class="ph">เล่นเปียโนได้นานแล้ว</span> <span class="ph">อยู่แล้ว?</span><br><a href="#owner"><span class="ph">ดูราคาพิเศษ</span><wbr><span class="ph">ก่อนโอน&nbsp;↓</span></a></p>
         <div class="sum"><span><span class="ph">คอร์ส</span> <span class="ph">เล่นเปียโน&nbsp;+&nbsp;ร้องเพลง</span></span><b id="sumFull"></b></div>
+        <p class="ny" data-ny hidden>🎁 <b>โปรปีใหม่ ถึง 4 ม.ค.</b> <span class="nowrap">แถมคอร์ส Piano Collection</span> <span class="nowrap">ฟรี 1 เพลง</span> <span class="nowrap">บอกชื่อเพลงที่อยากได้</span> <span class="nowrap">ในแชทพร้อมสลิปครับ</span></p>
         <ol class="steps">
           <li><span class="ph">คัดลอกเลขบัญชี</span> <span class="ph">แล้วโอนตามยอดด้านบน</span></li>
           <li><span class="ph">กดปุ่มสีเขียว</span> LINE <span class="ph">จะเปิด</span><wbr><span class="ph">พร้อมข้อความสมัครเรียน</span> <span class="ph">กดส่งได้เลย</span></li>
@@ -422,6 +429,7 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
         <h3><span class="ph">มีหนังสือ</span><br><span class="ph">รู้งี้...</span><wbr><span class="ph">เล่นเปียโนได้นานแล้ว</span><br><span class="ph">อยู่แล้ว?</span></h3>
         <p class="p"><span id="ownerP"></span><s id="ownerFull"></s></p>
         <p class="gift">📖 <span class="ph">ใช้ได้ทั้งเล่มจริง</span><wbr><span class="ph">และ</span> E-Book</p>
+        <p class="gift" data-ny hidden>🎁 โปรปีใหม่ ถึง 4 ม.ค. <span class="nowrap">แถมคอร์ส Piano Collection</span> <span class="nowrap">ฟรี 1 เพลง</span></p>
         <ol class="steps">
           <li><span class="ph">ยังไม่ต้องโอนครับ</span> <span class="ph">กดปุ่มด้านล่าง</span> LINE <span class="ph">จะเปิด</span><wbr><span class="ph">พร้อมข้อความ</span> <span id="ownerKey"></span></li>
           <li><span class="ph">ส่งรูปหนังสือ</span> <strong><span class="ph">รู้งี้...</span><wbr><span class="ph">เล่นเปียโนได้นานแล้ว</span></strong> <span class="ph">ของคุณในแชท</span> <span class="ph">(หรือหน้าจอ&nbsp;E-Book)</span></li>
@@ -435,6 +443,7 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
       <div>
         <h3><span class="ph">อยากเรียนทั้ง</span> Basic&nbsp;Piano <span class="ph">และ</span> <span class="ph">เล่นเปียโน&nbsp;+&nbsp;ร้องเพลง?</span></h3>
         <p class="duo__p"><span class="ph">แพ็กคู่&nbsp;2&nbsp;คอร์ส</span> <b id="duoP"></b> <s id="duoFull"></s></p>
+        <p data-ny hidden>🎁 <b>โปรปีใหม่ ถึง 4 ม.ค.</b> <span class="nowrap">แถมคอร์ส Piano Collection</span> <span class="nowrap">ฟรี 1 เพลง</span></p>
         <p><span class="ph">เล่นเดี่ยวก็ได้</span> <span class="ph">เล่นไปร้องไปก็ได้</span> <span class="ph">ทั้งสองคอร์ส</span><wbr><span class="ph">เรียนได้ไม่มีวันหมดอายุ</span> <span class="ph">จะเริ่มคอร์สไหนก่อน</span><wbr><span class="ph">ก็ได้ครับ</span> <a href="/courses/basic/"><span class="ph">ดูรายละเอียด</span> Basic&nbsp;Piano&nbsp;→</a></p>
         <p class="fine" style="margin-bottom:.4rem"><span class="ph">โอนเข้าบัญชีเดียวกับด้านบน</span> <span class="ph">แล้วกดปุ่มส่งข้อความ</span><wbr><span class="ph">พร้อมสลิป</span> · <span class="ph">ใช้ร่วมกับส่วนลดอื่นไม่ได้</span></p>
         <p class="fine"><span class="ph">มีหนังสือ</span> <span class="ph">รู้งี้...</span><wbr><span class="ph">เล่นเปียโนได้นานแล้ว</span> <span class="ph">อยู่แล้ว?</span> <a data-line href="#" target="_blank" rel="noopener"><span class="ph">ทักมาใน</span> LINE</a> <span class="ph">ก่อน</span> <span class="ph">ครูแฟ้มช่วยดู</span><wbr><span class="ph">ราคาที่คุ้มที่สุดให้</span></p>
@@ -541,11 +550,21 @@ $('gName').textContent = PAY.name;
 $('yr').textContent = new Date().getFullYear();
 $('acct').innerHTML = PAY.bank + '<span class="no">' + PAY.show + '</span>' + PAY.name +
   '<br><button class="copy" id="copyBtn" type="button">คัดลอกเลขบัญชี</button>';
-$('orderBtn').href = lineMsg('สมัครเรียนคอร์ส ' + COURSE + '\nยอดโอน ' + fmt(PRICE.full));
 $('ownerBtn').href = lineMsg(OWNER_KEY);
 $('duoP').textContent = fmt(DUO.price);
 $('duoFull').textContent = fmt(DUO.full);
-$('duoBtn').href = lineMsg('สมัครเรียนแพ็กคู่ Basic Piano และ เล่นเปียโน + ร้องเพลง\nยอดโอน ' + fmt(DUO.price));
+/* โปรปีใหม่ 26 ธ.ค. 2026 – 4 ม.ค. 2027: ตั้งเวลา หมดโปรแล้วหายเอง */
+const NY = { start: '2026-12-26T00:00:00+07:00', end: '2027-01-04T23:59:59+07:00' };
+const nyOn = () => Date.now() >= Date.parse(NY.start) && Date.now() <= Date.parse(NY.end);
+function drawNY(){
+  const on = nyOn();
+  document.querySelectorAll('[data-ny]').forEach(el => el.hidden = !on);
+  document.querySelectorAll('[data-ny-off]').forEach(el => el.hidden = on);
+  const tag = on ? '\n[โปรปีใหม่ แถม Piano Collection 1 เพลง]' : '';
+  $('orderBtn').href = lineMsg('สมัครเรียนคอร์ส ' + COURSE + '\nยอดโอน ' + fmt(PRICE.full) + tag);
+  $('duoBtn').href = lineMsg('สมัครเรียนแพ็กคู่ Basic Piano และ เล่นเปียโน + ร้องเพลง\nยอดโอน ' + fmt(DUO.price) + tag);
+}
+drawNY(); setInterval(drawNY, 60000);
 $('basicKeyLink').href = lineMsg(BASIC_KEY);
 $('basicKeyLink').dataset.step3 = 'ส่งชื่อที่ใช้สมัครคอร์ส Basic Piano (หรือชื่อ Facebook ในกลุ่ม Basic) ต่อในแชทนั้น';
 

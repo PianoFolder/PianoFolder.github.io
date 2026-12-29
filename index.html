@@ -338,6 +338,7 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
           <li>อัดคลิปส่งการบ้าน <span class="nowrap">ทีมครูแฟ้มดูให้ทาง LINE</span></li>
         </ul>
         <p class="price">เริ่มต้น <b>฿490</b> ต่อเพลง</p>
+        <p data-pcpromo hidden style="background:#FFF8E6;border:1px solid #F2D48A;border-radius:14px;padding:.6rem .9rem;margin:0 0 1rem;font-size:.95rem;line-height:1.6">🎁 <b style="color:#8A6A1F">โปรปีใหม่ ถึง 4 ม.ค.</b> <span class="nowrap">5 เพลง แถม 1 เพลง</span> <strong class="nowrap">฿1,790</strong> <s class="nowrap">ปกติ ฿2,480</s></p>
         <a class="btn btn--block" href="/piano-collection/">เลือกเพลง</a>
       </div>
     </div>
@@ -539,6 +540,8 @@ mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMen
       ? '<span class="lbl">🎁 ราคา' + SET.name + ' ถึง 4 ม.ค.</span><b>' + f(SET.promo) + '</b><s>ปกติ ' + f(SET.reg) + '</s><small>ส่งฟรี</small>'
       : '<b>' + f(SET.reg) + '</b><small>ซื้อแยก <s>฿2,080</s> · ส่งฟรี</small>');
   }
+  const drawPC = () => { const t = Date.now() + off, on = t >= Date.parse(SET.start) && t <= Date.parse(SET.end); document.querySelectorAll('[data-pcpromo]').forEach(el => el.hidden = !on); }; // Piano Collection 5 แถม 1
+  drawPC(); setInterval(drawPC, 60000);
   draw(); setInterval(draw, 60000);
 })();
 </script>
