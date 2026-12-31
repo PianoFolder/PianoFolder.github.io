@@ -95,6 +95,24 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
 .soonart{display:grid;place-items:center;aspect-ratio:4/3;border-radius:14px;background:#fff;color:var(--c-ink-soft);font-weight:700;text-align:center;line-height:1.5}
 .soonart span{font-size:2.4rem;display:block}
 
+/* รีวิวนักเรียน */
+.rv-clip{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:20px;overflow:hidden;background:#1D2B46}
+button.rv-clip{cursor:pointer}
+.rv-clip img,.rv-clip iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.rv-clip .pl{position:absolute;inset:0;display:grid;place-items:center}
+.rv-clip .pl span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgb(29 43 70 / .35)}
+.rv{display:grid;gap:1.5rem;align-items:center;margin-top:1.8rem}
+@media (min-width:760px){.rv{grid-template-columns:3fr 2fr}}
+.rv figure{margin:0}
+.rv figcaption{margin-top:.6rem;font-size:1rem;color:var(--c-ink-soft)}
+.rv .chat{background:#fff;border:1px solid var(--c-line);border-radius:20px;padding:1.2rem}
+.rv .chat figcaption{font-size:.9rem}
+.rv-more{display:grid;gap:1.25rem;margin-top:2rem}
+@media (min-width:760px){.rv-more{grid-template-columns:repeat(3,1fr)}}
+.rv-more figure{margin:0;border-top:2px solid #D5DCE6;padding-top:.9rem}
+.rv-more blockquote{margin:0 0 .4rem;font-size:1rem;line-height:1.7}
+.rv-more figcaption{font-size:.95rem;font-weight:700}
+
 /* always */
 .every{background:var(--c-tint);border-radius:var(--r-panel);padding:clamp(1.25rem,1rem + 2vw,2.5rem)}
 .every ul{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
@@ -232,6 +250,21 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
   </div>
 </section>
 
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="center" style="font-size:clamp(1.5rem,1.2rem + 1.4vw,2.2rem)"><span class="nowrap">พี่แหม่มเริ่มจาก</span><span class="hl nowrap">เล่นไม่เป็นเลย</span><span class="nowrap">ครับ</span></h2>
+    <div class="rv">
+      <figure><div class="rv-clip" data-review-clip><img src="/courses/reviews/maem-clip.jpg" alt="มือของพี่แหม่มกำลังเล่นเปียโน มีคลิปสอนของครูแฟ้มเปิดอยู่บนแท็บเล็ต" width="1141" height="640" loading="lazy"></div><figcaption>พี่แหม่มเล่น Right Here Waiting</figcaption></figure>
+      <figure class="chat"><img src="/courses/reviews/maem-line.png" alt="ข้อความใน LINE จากพี่แหม่ม: ได้เลยค่ะ ขอบคุณมากๆค่ะ ครูสอนดีมากๆ ช่วยพี่จากคนที่เล่นไม่เป็นเลย ไม่เคยคิดว่าจะเล่นได้ พอได้อ่านหนังสือครูตัดสินใจไปซื้อเปียโนมาเลยค่ะ" width="686" height="330" loading="lazy"><figcaption>ข้อความจริงใน LINE 4 ก.ค. 2026</figcaption></figure>
+    </div>
+    <div class="rv-more">
+      <figure><blockquote>ครูแฟ้มสอนดี สอนสนุก ทำให้มีความสุขและสนุกด้วยกับการเรียนค่ะ</blockquote><figcaption>คุณแนน</figcaption></figure>
+      <figure><blockquote>คลิปอาจารย์สอนดีมากค่ะ ทำให้เล่นเพลงนี้ได้แบบง่ายกว่าที่คิดไว้เยอะเลยค่ะ</blockquote><figcaption>คุณ Mint</figcaption></figure>
+      <figure><blockquote>สอนดีมากเลย พี่เริ่มจากไม่เป็นเลยเรียนจาก clip จนเล่นได้ค่ะ</blockquote><figcaption>คุณปุ้ม</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section style="padding-top:0">
   <div class="wrap every">
     <h2 class="center" style="font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem)"><span class="nowrap">ทุกคอร์สของครูแฟ้ม</span> <span class="hl nowrap">ได้มากกว่าคลิปสอน</span></h2>
@@ -291,6 +324,18 @@ function drawNY(){
 }
 drawNY(); setInterval(drawNY, 60000);
 document.getElementById('seriesAsk').href = lineMsg('สนใจคอร์ส Piano Series ครับ/ค่ะ');
+/* คลิปนักเรียน: ใส่รหัส YouTube ของคลิปพี่แหม่ม แล้วปุ่มเล่นจะขึ้นเอง (ว่าง = โชว์เป็นภาพนิ่ง) */
+const MAEM_YT = '';
+if (MAEM_YT) document.querySelectorAll('[data-review-clip]').forEach(d => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'rv-clip'; b.setAttribute('aria-label', 'เล่นคลิปพี่แหม่มเล่น Right Here Waiting');
+  b.innerHTML = d.innerHTML + '<span class="pl"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#1D2B46" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></span>';
+  b.addEventListener('click', () => {
+    d.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + MAEM_YT + '?autoplay=1&rel=0&playsinline=1" title="พี่แหม่มเล่น Right Here Waiting" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    b.replaceWith(d);
+  });
+  d.replaceWith(b);
+});
 document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 </body>

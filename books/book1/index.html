@@ -213,6 +213,23 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
 .capture .hl{background:none;color:var(--c-sun)}
 .capture p,.capture .fine{color:rgb(246 244 240 / .82)}
 .capture a:not(.btn){color:var(--c-sun)}
+/* เรื่องของพี่แหม่ม */
+.rv-clip{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:20px;overflow:hidden;background:#1D2B46}
+button.rv-clip{cursor:pointer}
+.rv-clip img,.rv-clip iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.rv-clip .pl{position:absolute;inset:0;display:grid;place-items:center}
+.rv-clip .pl span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgb(29 43 70 / .35)}
+.story1{background:#1D2B46;color:#fff}
+.story1 h2{color:#fff}.story1 h2 em{font-style:normal;color:#F2D48A}
+.story1 .g{display:grid;gap:2rem;align-items:start;margin-top:1.6rem}
+@media (min-width:760px){.story1 .g{grid-template-columns:1fr 1.15fr}}
+.story1 ol{list-style:none;margin:0;padding:0}
+.story1 li{position:relative;padding:0 0 1.2rem 2rem;line-height:1.6}
+.story1 li::before{content:"";position:absolute;left:0;top:.45rem;width:15px;height:15px;border-radius:50%;background:#F2D48A}
+.story1 li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:1.7rem;bottom:-.2rem;width:2px;background:#5A6F92}
+.story1 li small,.story1 li span,.story1 .cap{display:block;color:#D5DCE6;font-size:1rem}
+.story1 li b{font-size:1.2rem}
+.story1 .cap{margin:.7rem 0 0}
 </style>
 </head>
 <body>
@@ -321,6 +338,21 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
           <li>มีครบทั้ง 2 เล่มเมื่อไหร่ รับสิทธิ์<strong>โปรนักเรียนเก่า</strong> เลือกคอร์ส Piano Collection <strong>ฟรี 1 เพลง</strong> ได้เลย <span class="fine">(ดูวิธีรับสิทธิ์ที่หน้า 36 ในเล่ม 2)</span></li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="story1" id="story">
+  <div class="wrap">
+    <h2><span class="nowrap">พี่แหม่ม จากคนที่เล่นไม่เป็นเลย</span> <em class="nowrap">จนเล่นเป็นเพลง</em></h2>
+    <div class="g">
+      <ol>
+        <li><small>27 พ.ค.</small><b>ซื้อ e-book ของครูแฟ้ม</b></li>
+        <li><small>10 มิ.ย.</small><b>อ่านเสร็จ แล้วซื้อเปียโน</b><span>“พอได้อ่านหนังสือครูตัดสินใจไปซื้อเปียโนมาเลยค่ะ”</span></li>
+        <li><small>4 ก.ค.</small><b>เล่น Für Elise ได้หนึ่งตอน</b><span>“ซ้อมทุกวันค่ะ ก่อนไปทำงาน และหลังเลิกงานค่ะ”</span></li>
+        <li><small>ธ.ค.</small><b>เล่น Right Here Waiting</b><span>ส่งการบ้านแล้วผ่าน ไปต่อเพลงใหม่ได้</span></li>
+      </ol>
+      <div><div class="rv-clip" data-review-clip><img src="/courses/reviews/maem-clip.jpg" alt="มือของพี่แหม่มกำลังเล่นเปียโน มีคลิปสอนของครูแฟ้มเปิดอยู่บนแท็บเล็ต" width="1141" height="640" loading="lazy"></div><p class="cap">จากคลิปที่พี่แหม่มส่งมาเอง</p></div>
     </div>
   </div>
 </section>
@@ -542,6 +574,18 @@ document.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => {
 });
 $('lb').onclick = () => $('lb').classList.remove('open');
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('lb').classList.remove('open'); });
+/* คลิปนักเรียน: ใส่รหัส YouTube ของคลิปพี่แหม่ม แล้วปุ่มเล่นจะขึ้นเอง (ว่าง = โชว์เป็นภาพนิ่ง) */
+const MAEM_YT = '';
+if (MAEM_YT) document.querySelectorAll('[data-review-clip]').forEach(d => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'rv-clip'; b.setAttribute('aria-label', 'เล่นคลิปพี่แหม่มเล่น Right Here Waiting');
+  b.innerHTML = d.innerHTML + '<span class="pl"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#1D2B46" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></span>';
+  b.addEventListener('click', () => {
+    d.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + MAEM_YT + '?autoplay=1&rel=0&playsinline=1" title="พี่แหม่มเล่น Right Here Waiting" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    b.replaceWith(d);
+  });
+  d.replaceWith(b);
+});
 </script>
 </body>
 </html>
