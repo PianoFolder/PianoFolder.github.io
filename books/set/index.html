@@ -389,8 +389,8 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
         
         <div class="formats" role="group" aria-label="เลือกชุดที่ต้องการ">
           <button class="fmt" type="button" data-fmt="b2" hidden><span id="fB2"></span><s id="sB2"></s></button>
-          <button class="fmt" type="button" data-fmt="set" aria-pressed="true"><b>เซ็ตคู่ 2 เล่ม</b><span class="p" id="fSet"></span><s id="sSet"></s><small>รู้งี้...เล่นเปียโนได้นานแล้ว + ปลดล็อกเปียโน 2 มือ</small><span class="gift">🎁 แถมคอร์ส Piano Collection ฟรี 1 เพลง <span class="nowrap">(มูลค่า ฿490)</span></span></button>
-          <button class="fmt" type="button" data-fmt="ebook" hidden><span id="fEbook"></span></button>
+          <button class="fmt" type="button" data-fmt="set" aria-pressed="true"><b>เซ็ตคู่ 2 เล่ม <span class="nowrap">(เล่มจริง)</span></b><span class="p" id="fSet"></span><s id="sSet"></s><small>รู้งี้...เล่นเปียโนได้นานแล้ว + ปลดล็อกเปียโน 2 มือ</small><span class="gift">🎁 แถมคอร์ส Piano Collection ฟรี 1 เพลง <span class="nowrap">(มูลค่า ฿490)</span></span></button>
+          <button class="fmt" type="button" data-fmt="ebook" aria-pressed="false"><b>E-Book <span class="nowrap">เซ็ตคู่ 2 เล่ม</span></b><span class="p" id="fEbook"></span><s id="sEbook"></s><small>อ่านผ่านลิงก์ เรียนได้ทันที ไม่ต้องรอส่ง</small><span class="gift">🎁 แถมคอร์ส Piano Collection ฟรี 1 เพลง <span class="nowrap">(มูลค่า ฿490)</span></span></button>
         </div>
         <div class="fmtnote" id="fmtNote"></div>
         <div class="qty" id="qtyRow">
@@ -453,6 +453,7 @@ h2.center::after{content:"";display:block;width:56px;height:4px;border-radius:2p
     <h2 class="center"><span class="nowrap">คำถาม</span><span class="hl nowrap">ที่พบบ่อย</span></h2>
     <div class="faq">
       <details><summary>เซ็ตคู่ได้อะไรบ้าง?</summary><p>ได้หนังสือเล่มจริง 2 เล่ม คือ “รู้งี้...เล่นเปียโนได้นานแล้ว” และ “ปลดล็อกเปียโน 2 มือ” พร้อมคลิปสอนที่สแกน QR ดูได้ทั้ง 2 เล่ม และเลือกคอร์ส Piano Collection ได้ฟรี 1 เพลง ส่งฟรีครับ</p></details>
+      <details><summary>เซ็ตคู่แบบ E-Book ต่างกับเล่มจริงยังไง?</summary><p>เนื้อหาเหมือนกันทั้ง 2 เล่ม และแถมคอร์ส Piano Collection 1 เพลงเหมือนกัน E-Book อ่านผ่านลิงก์ในมือถือ แท็บเล็ต หรือคอม ไม่ใช่ไฟล์ PDF ไม่มีหนังสือส่งไปที่บ้าน โอนแล้วส่งสลิปทาง LINE ทีมครูแฟ้มส่งลิงก์ให้ครับ</p></details>
       <details><summary>ไม่มีพื้นฐานเลย อ่านโน้ตไม่เป็น เรียนได้ไหม?</summary><p>ได้ครับ เซ็ตนี้ทำมาสำหรับคนที่เริ่มจากศูนย์ “รู้งี้...เล่นเปียโนได้นานแล้ว” เริ่มตั้งแต่ตำแหน่งนิ้วและตัวโน้ต โน้ตทุกเพลงมีชื่อตัวโน้ตกำกับ เล่นได้แม้อ่านโน้ตไม่เป็น</p></details>
       <details><summary>ควรเรียนเล่มไหนก่อน?</summary><p>เริ่มจาก “รู้งี้...เล่นเปียโนได้นานแล้ว” ให้จบก่อน แล้วต่อด้วย “ปลดล็อกเปียโน 2 มือ” สองเล่มเรียงต่อกันพอดี</p></details>
       <details><summary>มีหนังสือ “รู้งี้...เล่นเปียโนได้นานแล้ว” อยู่แล้ว ต้องซื้อเซ็ตไหม?</summary><p>ไม่ต้องครับ ซื้อ <a href="/books/book2/">“ปลดล็อกเปียโน 2 มือ”</a> เล่มเดียวได้เลย มีครบ 2 เล่มแล้ว ส่งรูปหนังสือ + พิมพ์ PF2HANDS ใน LINE รับคอร์ส Piano Collection ฟรี 1 เพลงเหมือนกันครับ</p></details>
@@ -503,11 +504,12 @@ const PRICE = {
   b2:  { pre: 990,  reg: 1290 },   // เล่ม 2
   set: { pre: 1590, reg: 1790 }    // เซ็ตคู่ เล่ม 1 + เล่ม 2 (ซื้อแยกรวม 790 + 1,290 = 2,080)
 };
-PRICE.ebook = { pre: 990, reg: 990 };
+PRICE.ebook = { pre: 1490, reg: 1490 };   // E-Book เซ็ตคู่ 2 เล่ม (ซื้อแยกรวม 590 + 990 = 1,580)
 /* โปรปีใหม่: เซ็ตคู่ลดราคาเฉพาะช่วงนี้ หมดเวลาแล้วกลับเป็น PRICE.set.reg เอง */
-const PROMO = { start: '2026-12-26T00:00:00+07:00', end: '2027-01-04T23:59:59+07:00', set: 1590, name: 'โปรปีใหม่' };  // E-Book เล่ม 2 ราคาเดียว 990 ไม่ลด (อ่านผ่านลิงก์ เหมือนเล่ม 1)
+const PROMO = { start: '2026-12-26T00:00:00+07:00', end: '2027-01-04T23:59:59+07:00', set: 1590, ebook: 1390, name: 'โปรปีใหม่' };  // set = เล่มจริง, ebook = E-Book เซ็ตคู่
 const GIFT  = 490;                 // ของแถมเซ็ตคู่: คอร์ส Piano Collection ฟรี 1 เพลง
 const SET_VALUE = 790 + 1290 + GIFT;  // มูลค่ารวมเซ็ตคู่ (ใช้โชว์ขีดฆ่า) = 2,570
+const EBOOK_VALUE = 590 + 990 + GIFT;  // มูลค่ารวม E-Book เซ็ตคู่ = 2,070
 const SHIP  = 'ส่งฟรี';
 const MAX_QTY = 5;
 const ORDER_URL = 'https://script.google.com/macros/s/AKfycbxJfBj2O5a3wKKHa8e--HwefW4uas1BGUdN3pCCzFO00bmVQJINU07wUBK5K0XLd4qH/exec';   // ลิงก์ Apps Script ของชีตออเดอร์ (ว่างไว้ = ไม่บันทึกลงชีต แต่ยังส่งข้อมูลเข้า LINE ได้)
@@ -540,7 +542,7 @@ function cdHTML(ms){
 }
 
 let phase = phaseAt(now()), kind = 'set', qty = 1;
-const priceOf = k => (k === 'set' && promo) ? PROMO.set : phase === 'after' ? PRICE[k].reg : PRICE[k].pre;   // ก่อนเปิดพรีเซลโชว์ราคาพรีเซลไว้ล่วงหน้า
+const priceOf = k => (promo && PROMO[k]) ? PROMO[k] : phase === 'after' ? PRICE[k].reg : PRICE[k].pre;   // ก่อนเปิดพรีเซลโชว์ราคาพรีเซลไว้ล่วงหน้า
 
 function renderPhase(){
   const pre = phase === 'pre', before = phase === 'before';
@@ -556,9 +558,11 @@ function renderPhase(){
     ? '<span class="lbl">ราคา' + PROMO.name + ' ถึง ' + thDate(P1) + '</span><div class="price"><span class="now">' + fmt(PROMO.set) + '</span><s>ปกติ ' + fmt(PRICE.set.reg) + '</s><span class="save">ประหยัด ' + fmt(PRICE.set.reg - PROMO.set) + '</span></div><div class="until">' + SHIP + ' · แถม Piano Collection 1 เพลง</div>'
     : '<div class="price"><span class="now">' + fmt(PRICE.set.reg) + '</span><s>มูลค่ารวม ' + fmt(SET_VALUE) + '</s></div><div class="until">' + SHIP + ' · แถม Piano Collection 1 เพลง</div>';
 
+  $('heroPrice').insertAdjacentHTML('beforeend', '<div class="until" style="color:var(--c-ink-soft)">💻 หรือ <a href="#order" data-pick="ebook" style="font-weight:700">E-Book เซ็ตคู่ ' + fmt(priceOf('ebook')) + '</a> <span class="nowrap">แถม 1 เพลงเหมือนกัน</span></div>');
+
   $('orderBox').hidden = false;
   $('orderTitle').innerHTML = '<span class="hl nowrap">สั่งซื้อ</span> <span class="nowrap">เซ็ตคู่ 2 เล่ม</span>';
-  $('orderSub').textContent = promo ? 'ราคา' + PROMO.name + ' ' + fmt(PROMO.set) + ' ถึง ' + thDate(P1) + ' หลังจากนั้นกลับเป็นราคาปกติ ' + fmt(PRICE.set.reg) : 'สั่งผ่าน LINE โอนตรงกับครูแฟ้ม';
+  $('orderSub').textContent = promo ? 'ราคา' + PROMO.name + ' ' + fmt(PROMO.set) + ' ถึง ' + thDate(P1) + ' หลังจากนั้นกลับเป็นราคาปกติ ' + fmt(PRICE.set.reg) + ' · E-Book เซ็ตคู่ ' + fmt(PROMO.ebook) + ' หลังจากนั้น ' + fmt(PRICE.ebook.reg) : 'สั่งผ่าน LINE โอนตรงกับครูแฟ้ม';
   $('orderSub').hidden = false;
   $('startDate').textContent = thDate(T0);
   $('soonPrice').textContent = fmt(PRICE.b2.pre); $('soonReg').textContent = 'ปกติ ' + fmt(PRICE.b2.reg);
@@ -566,6 +570,7 @@ function renderPhase(){
   $('sB2').textContent = pre ? 'ปกติ ' + fmt(PRICE.b2.reg) : '';
   $('sSet').textContent = promo ? 'ปกติ ' + fmt(PRICE.set.reg) : 'มูลค่า ' + fmt(SET_VALUE);
   $('fEbook').textContent = fmt(priceOf('ebook'));
+  $('sEbook').textContent = 'มูลค่า ' + fmt(EBOOK_VALUE);
   $('setbox').innerHTML = '<b class="h">🎁 เซ็ตคู่ “รู้งี้...เล่นเปียโนได้นานแล้ว” + “ปลดล็อกเปียโน 2 มือ” + คอร์ส Piano Collection ฟรี 1 เพลง</b>' +
     'สำหรับคนที่ยังไม่มีพื้นฐาน เริ่มจากพื้นฐานใน “รู้งี้...เล่นเปียโนได้นานแล้ว” ต่อด้วยการเล่นสองมือ แล้วเลือกเพลงที่ชอบจาก Piano Collection ได้อีก 1 เพลง (มูลค่า ' + fmt(GIFT) + ')<br>' +
     '<span class="pr">' + fmt(priceOf('set')) + '</span><s>' + (promo ? 'ปกติ ' + fmt(PRICE.set.reg) : 'มูลค่ารวม ' + fmt(SET_VALUE)) + '</s>' + (promo ? ' <span class="fine">ราคา' + PROMO.name + ' ถึง ' + thDate(P1) + '</span>' : '') + (pre ? ' <span class="fine">ราคาพรีเซลถึง ' + thDate(T1) + '</span>' : '') +
@@ -584,12 +589,12 @@ function render(){
   $('qty').textContent = qty; $('qtyLabel').textContent = kind === 'set' ? 'จำนวนเซ็ต' : 'จำนวนเล่ม';
   $('minus').disabled = qty <= 1; $('plus').disabled = qty >= MAX_QTY;
   $('fmtNote').innerHTML = eb
-    ? '💻 <strong>เรียนได้ทันที</strong> ไม่ต้องรอหนังสือ อ่านผ่านลิงก์ในมือถือ แท็บเล็ต หรือคอม แตะ QR ในเล่มแล้วเปิดคลิปสอนได้เลย · <strong>ไม่ใช่ไฟล์ PDF</strong>'
+    ? '🎁 <strong>แถมคอร์ส Piano Collection ฟรี 1 เพลง</strong> (มูลค่า ' + fmt(GIFT) + ') เลือกเพลงที่ชอบได้เอง<br>💻 <strong>เรียนได้ทันที</strong> ไม่ต้องรอหนังสือ อ่านผ่านลิงก์ในมือถือ แท็บเล็ต หรือคอม แตะ QR ในเล่มแล้วเปิดคลิปสอนได้เลย · <strong>ไม่ใช่ไฟล์ PDF</strong>'
     : kind === 'set'
       ? '🎁 <strong>แถมคอร์ส Piano Collection ฟรี 1 เพลง</strong> (มูลค่า ' + fmt(GIFT) + ') เลือกเพลงที่ชอบได้เอง · เพลง Für Elise มีในทั้ง 2 เล่ม (เวอร์ชันเดียวกัน)' + (pre ? '<br>📦 พรีเซล: หนังสือพร้อมส่งแล้ว ส่ง 2 เล่มพร้อมกันตามลำดับการสั่ง · อยากเช็กสถานะพัสดุ ทักแชท LINE ได้ตลอด' : '<br>📦 จัดส่งถึงบ้าน <strong>' + SHIP + '</strong>')
       : pre ? '📦 <strong>พรีเซล:</strong> หนังสือพร้อมส่งแล้ว ทยอยจัดส่งตามลำดับการสั่งจอง · อยากเช็กสถานะพัสดุ ทักแชท LINE ได้ตลอด'
             : '📦 จัดส่งหนังสือเล่มจริงถึงบ้าน <strong>' + SHIP + '</strong>';
-  const name = eb ? 'E-Book ' + BOOK : kind === 'set' ? 'เซ็ตคู่ รู้งี้...เล่นเปียโนได้นานแล้ว + ปลดล็อกเปียโน 2 มือ' : BOOK + ' (เล่มจริง)';
+  const name = eb ? 'E-Book เซ็ตคู่ รู้งี้...เล่นเปียโนได้นานแล้ว + ' + BOOK : kind === 'set' ? 'เซ็ตคู่ รู้งี้...เล่นเปียโนได้นานแล้ว + ปลดล็อกเปียโน 2 มือ' : BOOK + ' (เล่มจริง)';
   $('sumLabel').textContent = eb ? name : name + ' × ' + qty;
   $('sumSub').textContent = fmt(total); $('total').textContent = fmt(total); $('ship').textContent = SHIP;
   $('whoTitle').textContent = eb ? 'ข้อมูลผู้สั่ง' : 'ข้อมูลผู้รับ (สำหรับจัดส่ง)';
@@ -627,7 +632,7 @@ function checkForm(){
 }
 function orderMsg(f){
   const pre = phase === 'pre', eb = kind === 'ebook', total = priceOf(kind) * qty;
-  const head = eb ? 'สั่งซื้อ E-Book ' + BOOK
+  const head = eb ? 'สั่งซื้อ E-Book เซ็ตคู่ รู้งี้...เล่นเปียโนได้นานแล้ว + ' + BOOK + ' (+ คอร์ส Piano Collection ฟรี 1 เพลง)' + (promo ? ' [' + PROMO.name + ']' : '')
     : (pre ? 'สั่งจอง (พรีเซล) ' : 'สั่งซื้อ ') + (kind === 'set'
       ? 'เซ็ตคู่ รู้งี้...เล่นเปียโนได้นานแล้ว + ' + BOOK + ' (+ คอร์ส Piano Collection ฟรี 1 เพลง) ' + qty + ' ชุด' + (promo ? ' [' + PROMO.name + ']' : '')
       : 'หนังสือ ' + BOOK + ' (เล่มจริง) ' + qty + ' เล่ม');
@@ -651,7 +656,7 @@ $('orderBtn').addEventListener('click', e => {
   }
   $('oid').hidden = false; $('oid').textContent = 'เลขออเดอร์ของคุณ: ' + orderId;
   if (ORDER_URL) {
-    const item = eb ? BOOK + ' (E-Book)' : kind === 'set' ? 'เซ็ตคู่ รู้งี้...เล่นเปียโนได้นานแล้ว + ปลดล็อกเปียโน 2 มือ' + (promo ? ' [' + PROMO.name + ']' : '') : BOOK + ' (เล่มจริง)';
+    const item = eb ? 'เซ็ตคู่ รู้งี้...เล่นเปียโนได้นานแล้ว + ปลดล็อกเปียโน 2 มือ (E-Book)' + (promo ? ' [' + PROMO.name + ']' : '') : kind === 'set' ? 'เซ็ตคู่ รู้งี้...เล่นเปียโนได้นานแล้ว + ปลดล็อกเปียโน 2 มือ' + (promo ? ' [' + PROMO.name + ']' : '') : BOOK + ' (เล่มจริง)';
     try { fetch(ORDER_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ id: orderId, item, qty, total, name: f.name, phone: f.phone, address: eb ? '' : f.address, zip: eb ? '' : f.zip }) }); } catch (_) {}
   }
