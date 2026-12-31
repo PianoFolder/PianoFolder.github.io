@@ -551,12 +551,12 @@ function renderPhase(){
   const bar = $('bar');
   bar.hidden = phase === 'after';
   if (before) bar.innerHTML = '🎉 เปิดพรีเซล <b>' + thDate(T0) + '</b> ราคาพิเศษ <b>' + fmt(PRICE.b2.pre) + '</b> · อีก <span class="cd" data-cd></span>';
-  if (phase === 'after' && promo) { bar.hidden = false; const nw = x => '<span class="nowrap">' + x + '</span>'; bar.innerHTML = '🎁 ' + nw(PROMO.name + ' เซ็ตคู่ 2 เล่ม <b>' + fmt(PROMO.set) + '</b>') + ' ' + nw('(ปกติ ' + fmt(PRICE.set.reg) + ')') + ' ' + nw('ส่งฟรี') + ' ' + nw('แถม Piano Collection 1 เพลง') + ' ' + nw('ถึง ' + thDate(P1)); }
+  if (phase === 'after' && promo) { bar.hidden = false; const nw = x => '<span class="nowrap">' + x + '</span>'; bar.innerHTML = '🎁 ' + nw(PROMO.name + ' เซ็ตคู่ 2 เล่ม <b>' + fmt(PROMO.set) + '</b>') + ' ' + nw('(มูลค่ารวม ' + fmt(SET_VALUE) + ')') + ' ' + nw('ส่งฟรี') + ' ' + nw('แถม Piano Collection 1 เพลง') + ' ' + nw('ถึง ' + thDate(P1)); }
   if (pre) bar.innerHTML = '🎉 ราคาพรีเซล <b>' + fmt(PRICE.b2.pre) + '</b> ถึง ' + thDate(T1) + ' เท่านั้น · เหลือ <span class="cd" data-cd></span>';
 
   $('heroPrice').innerHTML = promo
-    ? '<span class="lbl">ราคา' + PROMO.name + ' ถึง ' + thDate(P1) + '</span><div class="price"><span class="now">' + fmt(PROMO.set) + '</span><s>ปกติ ' + fmt(PRICE.set.reg) + '</s><span class="save">ประหยัด ' + fmt(PRICE.set.reg - PROMO.set) + '</span></div><div class="until">' + SHIP + ' · แถม Piano Collection 1 เพลง</div>'
-    : '<div class="price"><span class="now">' + fmt(PRICE.set.reg) + '</span><s>มูลค่ารวม ' + fmt(SET_VALUE) + '</s></div><div class="until">' + SHIP + ' · แถม Piano Collection 1 เพลง</div>';
+    ? '<span class="lbl">ราคา' + PROMO.name + ' ถึง ' + thDate(P1) + '</span><div class="price"><span class="now">' + fmt(PROMO.set) + '</span><s>มูลค่ารวม ' + fmt(SET_VALUE) + '</s><span class="save">ประหยัด ' + fmt(SET_VALUE - PROMO.set) + '</span></div><div class="until" style="color:var(--c-ink-soft);font-size:.9rem"><span class="nowrap">รู้งี้... ฿790</span> + <span class="nowrap">ปลดล็อก ฿1,290</span> + <span class="nowrap">คอร์ส 1 เพลง ' + fmt(GIFT) + '</span></div><div class="until">' + SHIP + ' · แถม Piano Collection 1 เพลง</div>'
+    : '<div class="price"><span class="now">' + fmt(PRICE.set.reg) + '</span><s>มูลค่ารวม ' + fmt(SET_VALUE) + '</s><span class="save">ประหยัด ' + fmt(SET_VALUE - PRICE.set.reg) + '</span></div><div class="until" style="color:var(--c-ink-soft);font-size:.9rem"><span class="nowrap">รู้งี้... ฿790</span> + <span class="nowrap">ปลดล็อก ฿1,290</span> + <span class="nowrap">คอร์ส 1 เพลง ' + fmt(GIFT) + '</span></div><div class="until">' + SHIP + ' · แถม Piano Collection 1 เพลง</div>';
 
   $('heroPrice').insertAdjacentHTML('beforeend', '<div class="until" style="color:var(--c-ink-soft)">💻 หรือ <a href="#order" data-pick="ebook" style="font-weight:700">E-Book เซ็ตคู่ ' + fmt(priceOf('ebook')) + '</a> <span class="nowrap">แถม 1 เพลงเหมือนกัน</span></div>');
 
@@ -568,12 +568,12 @@ function renderPhase(){
   $('soonPrice').textContent = fmt(PRICE.b2.pre); $('soonReg').textContent = 'ปกติ ' + fmt(PRICE.b2.reg);
   $('fB2').textContent = fmt(priceOf('b2')); $('fSet').textContent = fmt(priceOf('set'));
   $('sB2').textContent = pre ? 'ปกติ ' + fmt(PRICE.b2.reg) : '';
-  $('sSet').textContent = promo ? 'ปกติ ' + fmt(PRICE.set.reg) : 'มูลค่า ' + fmt(SET_VALUE);
+  $('sSet').textContent = 'มูลค่ารวม ' + fmt(SET_VALUE);
   $('fEbook').textContent = fmt(priceOf('ebook'));
-  $('sEbook').textContent = 'มูลค่า ' + fmt(EBOOK_VALUE);
+  $('sEbook').textContent = 'มูลค่ารวม ' + fmt(EBOOK_VALUE);
   $('setbox').innerHTML = '<b class="h">🎁 เซ็ตคู่ “รู้งี้...เล่นเปียโนได้นานแล้ว” + “ปลดล็อกเปียโน 2 มือ” + คอร์ส Piano Collection ฟรี 1 เพลง</b>' +
     'สำหรับคนที่ยังไม่มีพื้นฐาน เริ่มจากพื้นฐานใน “รู้งี้...เล่นเปียโนได้นานแล้ว” ต่อด้วยการเล่นสองมือ แล้วเลือกเพลงที่ชอบจาก Piano Collection ได้อีก 1 เพลง (มูลค่า ' + fmt(GIFT) + ')<br>' +
-    '<span class="pr">' + fmt(priceOf('set')) + '</span><s>' + (promo ? 'ปกติ ' + fmt(PRICE.set.reg) : 'มูลค่ารวม ' + fmt(SET_VALUE)) + '</s>' + (promo ? ' <span class="fine">ราคา' + PROMO.name + ' ถึง ' + thDate(P1) + '</span>' : '') + (pre ? ' <span class="fine">ราคาพรีเซลถึง ' + thDate(T1) + '</span>' : '') +
+    '<span class="pr">' + fmt(priceOf('set')) + '</span><s>' + 'มูลค่ารวม ' + fmt(SET_VALUE) + '</s>' + (promo ? ' <span class="fine">ราคา' + PROMO.name + ' ถึง ' + thDate(P1) + '</span>' : '') + (pre ? ' <span class="fine">ราคาพรีเซลถึง ' + thDate(T1) + '</span>' : '') +
     '<br><a href="#order" data-pick="set" style="font-weight:700">เลือกเซ็ตคู่ ↓</a>';
   document.querySelectorAll('[data-pick]').forEach(a => a.onclick = () => { kind = a.dataset.pick; qty = 1; render(); });
   render(); tick();

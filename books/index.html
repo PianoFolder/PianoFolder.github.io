@@ -283,15 +283,15 @@ renderB2(); setInterval(tick, 1000);
 <script>
 /* เซ็ตคู่: ราคาโปรปีใหม่ตั้งเวลา (ต้องตรงกับหน้า /books/set/) */
 (function(){
-  const SET = { reg: 1790, promo: 1590, start: '2026-12-26T00:00:00+07:00', end: '2027-01-04T23:59:59+07:00', name: 'โปรปีใหม่' };
+  const SET = { value: 2570, reg: 1790, promo: 1590, start: '2026-12-26T00:00:00+07:00', end: '2027-01-04T23:59:59+07:00', name: 'โปรปีใหม่' };
   const tn = location.protocol === 'file:' ? new URLSearchParams(location.search).get('now') : null;
   const off = tn ? Date.parse(tn) - Date.now() : 0;
   const f = n => '฿' + n.toLocaleString('th-TH');
   function draw(){
     const t = Date.now() + off, on = t >= Date.parse(SET.start) && t <= Date.parse(SET.end);
     document.querySelectorAll('[data-setprice]').forEach(el => el.innerHTML = on
-      ? '<span class="lbl">🎁 ราคา' + SET.name + ' ถึง 4 ม.ค.</span><b>' + f(SET.promo) + '</b><s>ปกติ ' + f(SET.reg) + '</s><small>ส่งฟรี</small>'
-      : '<b>' + f(SET.reg) + '</b><small>ซื้อแยก <s>฿2,080</s> · ส่งฟรี</small>');
+      ? '<span class="lbl">🎁 ราคา' + SET.name + ' ถึง 4 ม.ค.</span><b>' + f(SET.promo) + '</b><s>มูลค่ารวม ' + f(SET.value) + '</s><small>ส่งฟรี</small>'
+      : '<b>' + f(SET.reg) + '</b><s>มูลค่ารวม ' + f(SET.value) + '</s><small>ส่งฟรี</small>');
   }
   draw(); setInterval(draw, 60000);
 })();
