@@ -113,6 +113,27 @@ button.rv-clip{cursor:pointer}
 .rv-more blockquote{margin:0 0 .4rem;font-size:1rem;line-height:1.7}
 .rv-more figcaption{font-size:.95rem;font-weight:700}
 
+/* คลิปนักเรียนแนวตั้ง */
+.rv-tall{aspect-ratio:9/16}
+.rv-duo{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:620px;margin:2rem auto 0}
+.rv-duo figure,.story1 figure{margin:0}
+.rv-duo figcaption{margin-top:.6rem;font-size:1rem;line-height:1.5}
+.rv-duo figcaption b{display:block}
+.rv-tall video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story1{background:#1D2B46;color:#fff}
+.story1 h2{color:#fff}.story1 h2 em{font-style:normal;color:#F2D48A}
+.story1 .g{display:grid;gap:2rem;align-items:center;margin-top:1.8rem}
+@media (min-width:860px){.story1 .g{grid-template-columns:1.15fr 1fr}}
+.story1 .ba{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.story1 .ba figcaption{margin-top:.6rem;color:#D5DCE6;font-size:1rem;line-height:1.5}
+.story1 ol{list-style:none;margin:0;padding:0}
+.story1 li{position:relative;padding:0 0 1.2rem 2rem;line-height:1.6}
+.story1 li::before{content:"";position:absolute;left:0;top:.45rem;width:15px;height:15px;border-radius:50%;background:#F2D48A}
+.story1 li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:1.7rem;bottom:-.2rem;width:2px;background:#5A6F92}
+.story1 li small{display:block;color:#D5DCE6;font-size:1rem}
+.story1 li b{font-size:1.15rem}
+.story1 .btn{margin-top:.4rem}
+
 /* always */
 .every{background:var(--c-tint);border-radius:var(--r-panel);padding:clamp(1.25rem,1rem + 2vw,2.5rem)}
 .every ul{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
@@ -255,17 +276,42 @@ button.rv-clip{cursor:pointer}
     <h2 class="center" style="font-size:clamp(1.5rem,1.2rem + 1.4vw,2.2rem)"><span class="nowrap">พี่แหม่มเริ่มจาก</span><span class="hl nowrap">เล่นไม่เป็นเลย</span><span class="nowrap">ครับ</span></h2>
     <div class="rv">
       <figure><div class="rv-clip" data-review-clip><img src="/courses/reviews/maem-clip.jpg" alt="มือของพี่แหม่มกำลังเล่นเปียโน มีคลิปสอนของครูแฟ้มเปิดอยู่บนแท็บเล็ต" width="1141" height="640" loading="lazy"></div><figcaption>พี่แหม่มเล่น Right Here Waiting</figcaption></figure>
-      <figure class="chat"><img src="/courses/reviews/maem-line.png" alt="ข้อความใน LINE จากพี่แหม่ม: ได้เลยค่ะ ขอบคุณมากๆค่ะ ครูสอนดีมากๆ ช่วยพี่จากคนที่เล่นไม่เป็นเลย ไม่เคยคิดว่าจะเล่นได้ พอได้อ่านหนังสือครูตัดสินใจไปซื้อเปียโนมาเลยค่ะ" width="686" height="330" loading="lazy"><figcaption>ข้อความจริงใน LINE 4 ก.ค. 2026</figcaption></figure>
+      <figure class="chat"><img src="/courses/reviews/maem-line2.png" alt="ข้อความใน LINE จากพี่แหม่ม: ได้เลยค่ะ ขอบคุณมากๆค่ะ ครูสอนดีมากๆ ช่วยพี่จากคนที่เล่นไม่เป็นเลย ไม่เคยคิดว่าจะเล่นได้ พอได้อ่านหนังสือครูตัดสินใจไปซื้อเปียโนมาเลยค่ะ" width="560" height="184" loading="lazy"><figcaption>ข้อความจริงใน LINE 4 ก.ค. 2026</figcaption></figure>
     </div>
     <div class="rv-more">
       <figure><blockquote>ครูแฟ้มสอนดี สอนสนุก ทำให้มีความสุขและสนุกด้วยกับการเรียนค่ะ</blockquote><figcaption>คุณแนน</figcaption></figure>
       <figure><blockquote>คลิปอาจารย์สอนดีมากค่ะ ทำให้เล่นเพลงนี้ได้แบบง่ายกว่าที่คิดไว้เยอะเลยค่ะ</blockquote><figcaption>คุณ Mint</figcaption></figure>
       <figure><blockquote>สอนดีมากเลย พี่เริ่มจากไม่เป็นเลยเรียนจาก clip จนเล่นได้ค่ะ</blockquote><figcaption>คุณปุ้ม</figcaption></figure>
     </div>
+    <div class="rv-duo">
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/2309644459789771/" data-title="พี่หลีเล่น Endless Rain"><img src="/courses/reviews/lee-clip.jpg" alt="พี่หลีนั่งเล่นเปียโนในห้องที่มีโคมไฟและดอกกุหลาบแดง" width="508" height="903" loading="lazy"></div><figcaption><b>พี่หลี</b>Endless Rain</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-mp4="/courses/reviews/petch.mp4" data-title="คุณเพชรส่งการบ้านเปียโน"><img src="/courses/reviews/petch-clip.jpg" alt="มือของคุณเพชรเล่นสองมือบนคีย์บอร์ด" width="540" height="960" loading="lazy"></div><figcaption><b>คุณเพชร</b>คลิปการบ้าน พ.ย. 2026</figcaption></figure>
+    </div>
   </div>
 </section>
 
-<section style="padding-top:0">
+<section class="story1" id="toy">
+  <div class="wrap">
+    <h2 class="center"><span class="nowrap">พี่ตอยเริ่มเปียโน</span><em class="nowrap">ในวัยเกษียณ</em></h2>
+    <div class="g">
+      <div class="ba">
+        <figure><div class="rv-clip rv-tall"><img src="/courses/reviews/toy-2568.jpg" alt="พี่ตอยเล่นสองมือบนคีย์บอร์ด เดือนมกราคม 2025" width="508" height="903" loading="lazy"></div><figcaption>ม.ค. 2025 ฝึกกับคีย์บอร์ด</figcaption></figure>
+        <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/PianoFolder/videos/873201245114143/" data-title="พี่ตอยเล่นเพลง ความรัก"><img src="/courses/reviews/toy-2569.jpg" alt="พี่ตอยเล่นเพลง ความรัก บนเปียโนไฟฟ้า" width="508" height="903" loading="lazy"></div><figcaption>ม.ค. 2026 <span class="nowrap">เพลง ความรัก</span></figcaption></figure>
+      </div>
+      <div>
+        <ol>
+          <li><small>ธ.ค. 2024</small><b>เริ่มเรียน ยังไม่รู้จักโน้ต</b></li>
+          <li><small>10 ม.ค. 2025</small><b>เล่นเป็นเพลงได้ทั้งสองมือ</b></li>
+          <li><small>ม.ค. 2026</small><b>เล่นเพลง ความรัก ได้เต็มเพลง</b></li>
+          <li><small>วันนี้</small><b>เล่นครบทุกเพลงใน เปียโนเพลงไทยอมตะ 1 และ 2</b></li>
+        </ol>
+        <a class="btn" id="toyAsk" href="https://lin.ee/Nd6pxlW" target="_blank" rel="noopener">ถามเรื่องคอร์สเพลงไทยอมตะ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="wrap every">
     <h2 class="center" style="font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem)"><span class="nowrap">ทุกคอร์สของครูแฟ้ม</span> <span class="hl nowrap">ได้มากกว่าคลิปสอน</span></h2>
     <ul>
@@ -336,6 +382,20 @@ if (MAEM_YT) document.querySelectorAll('[data-review-clip]').forEach(d => {
   });
   d.replaceWith(b);
 });
+/* คลิปนักเรียน: data-fb = ลิงก์วิดีโอบนเพจ, data-mp4 = ไฟล์ในเว็บ กดแล้วค่อยโหลด */
+document.querySelectorAll('[data-fb],[data-mp4]').forEach(d => {
+  const t = d.dataset.title, b = document.createElement('button');
+  b.type = 'button'; b.className = d.className; b.setAttribute('aria-label', 'เล่นคลิป ' + t);
+  b.innerHTML = d.innerHTML + '<span class="pl"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#1D2B46" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></span>';
+  b.addEventListener('click', () => {
+    d.innerHTML = d.dataset.mp4
+      ? '<video src="' + d.dataset.mp4 + '" controls autoplay playsinline title="' + t + '"></video>'
+      : '<iframe src="https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(d.dataset.fb) + '&show_text=false&autoplay=true" title="' + t + '" scrolling="no" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    b.replaceWith(d);
+  });
+  d.replaceWith(b);
+});
+document.getElementById('toyAsk').href = lineMsg('สนใจคอร์ส เปียโนเพลงไทยอมตะ ครับ/ค่ะ');
 document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 </body>
