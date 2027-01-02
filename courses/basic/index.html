@@ -255,6 +255,7 @@ button.rv-clip{cursor:pointer}
 .rv-clip .pl{position:absolute;inset:0;display:grid;place-items:center}
 .rv-clip .pl span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgb(29 43 70 / .35)}
 .rv-tall{aspect-ratio:9/16}
+.rv-clip.rv-wide iframe{inset:auto;left:0;top:50%;transform:translateY(-50%);height:auto;aspect-ratio:16/9}
 .rv-tall video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rv-row{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.2rem 0 1rem;margin-top:1.6rem;-webkit-overflow-scrolling:touch}
 .rv-row figure{flex:0 0 min(39vw,210px);margin:0;scroll-snap-align:start}
@@ -339,7 +340,7 @@ button.rv-clip{cursor:pointer}
   <div class="wrap">
     <h2 class="center"><span class="nowrap">ฟังนักเรียน</span> <span class="hl nowrap">Basic Piano</span> <span class="nowrap">เล่น</span></h2>
     <div class="rv-row" tabindex="0" role="region" aria-label="คลิปนักเรียน เลื่อนดูได้">
-      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/615016951409454/" data-title="พี่อู๊ด เล่น Right Here Waiting"><img src="/courses/reviews/aood.jpg" alt="พี่อู๊ด กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>พี่อู๊ด</b>Right Here Waiting</figcaption></figure>
+      <figure><div class="rv-clip rv-tall rv-wide" data-fb="https://www.facebook.com/reel/615016951409454/" data-title="พี่อู๊ด เล่น Right Here Waiting"><img src="/courses/reviews/aood.jpg" alt="พี่อู๊ด กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>พี่อู๊ด</b>Right Here Waiting</figcaption></figure>
       <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/1758680232168962/" data-title="นักเรียน Basic Piano เล่น Canon"><img src="/courses/reviews/canon.jpg" alt="นักเรียน Basic Piano กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>นักเรียน Basic Piano</b>Canon</figcaption></figure>
       <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/1555228269719286/" data-title="คุณ TongChai เล่น วาฬเกยตื้น"><img src="/courses/reviews/tongchai.jpg" alt="คุณ TongChai กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>คุณ TongChai</b>วาฬเกยตื้น</figcaption></figure>
     </div>
