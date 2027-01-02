@@ -219,6 +219,14 @@ button.rv-clip{cursor:pointer}
 .rv-clip img,.rv-clip iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .rv-clip .pl{position:absolute;inset:0;display:grid;place-items:center}
 .rv-clip .pl span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgb(29 43 70 / .35)}
+.rv-tall{aspect-ratio:9/16}
+.rv-tall video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv-row{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.2rem 0 1rem;margin-top:1.6rem;-webkit-overflow-scrolling:touch}
+.rv-row figure{flex:0 0 min(39vw,210px);margin:0;scroll-snap-align:start}
+.rv-row figure:first-child{margin-left:auto}.rv-row figure:last-child{margin-right:auto}
+.rv-row figcaption{margin-top:.55rem;font-size:1rem;line-height:1.5}
+.rv-row figcaption b{display:block}
+.rv-row .pl span{width:52px;height:52px}
 .story1{background:#1D2B46;color:#fff}
 .story1 h2{color:#fff}.story1 h2 em{font-style:normal;color:#F2D48A}
 .story1 .g{display:grid;gap:2rem;align-items:start;margin-top:1.6rem}
@@ -353,6 +361,15 @@ button.rv-clip{cursor:pointer}
         <li><small>ธ.ค.</small><b>เล่น Right Here Waiting</b><span>ส่งการบ้านแล้วผ่าน ไปต่อเพลงใหม่ได้</span></li>
       </ol>
       <div><div class="rv-clip" data-review-clip><img src="/courses/reviews/maem-clip.jpg" alt="มือของพี่แหม่มกำลังเล่นเปียโน มีคลิปสอนของครูแฟ้มเปิดอยู่บนแท็บเล็ต" width="1141" height="640" loading="lazy"></div><p class="cap">จากคลิปที่พี่แหม่มส่งมาเอง</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="student">
+  <div class="wrap">
+    <h2 class="center"><span class="nowrap">เริ่มจากไม่มีพื้นฐาน</span> <span class="nowrap">ด้วย<span class="hl">หนังสือเล่มนี้</span></span></h2>
+    <div class="rv-row" tabindex="0" role="region" aria-label="คลิปนักเรียน เลื่อนดูได้">
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/2549495575556980/" data-title="นักเรียนจากเล่มนี้ เล่น A Lover's Concerto"><img src="/courses/reviews/lover.jpg" alt="นักเรียนจากเล่มนี้ กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>นักเรียนจากเล่มนี้</b>A Lover's Concerto</figcaption></figure>
     </div>
   </div>
 </section>
@@ -582,6 +599,19 @@ if (MAEM_YT) document.querySelectorAll('[data-review-clip]').forEach(d => {
   b.innerHTML = d.innerHTML + '<span class="pl"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#1D2B46" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></span>';
   b.addEventListener('click', () => {
     d.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + MAEM_YT + '?autoplay=1&rel=0&playsinline=1" title="พี่แหม่มเล่น Right Here Waiting" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    b.replaceWith(d);
+  });
+  d.replaceWith(b);
+});
+/* คลิปนักเรียน: data-fb = ลิงก์วิดีโอบนเพจ, data-mp4 = ไฟล์ในเว็บ กดแล้วค่อยโหลด */
+document.querySelectorAll('[data-fb],[data-mp4]').forEach(d => {
+  const t = d.dataset.title, b = document.createElement('button');
+  b.type = 'button'; b.className = d.className; b.setAttribute('aria-label', 'เล่นคลิป ' + t);
+  b.innerHTML = d.innerHTML + '<span class="pl"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#1D2B46" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></span>';
+  b.addEventListener('click', () => {
+    d.innerHTML = d.dataset.mp4
+      ? '<video src="' + d.dataset.mp4 + '" controls autoplay playsinline title="' + t + '"></video>'
+      : '<iframe src="https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(d.dataset.fb) + '&show_text=false&autoplay=true" title="' + t + '" scrolling="no" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     b.replaceWith(d);
   });
   d.replaceWith(b);

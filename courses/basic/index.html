@@ -255,9 +255,13 @@ button.rv-clip{cursor:pointer}
 .rv-clip .pl{position:absolute;inset:0;display:grid;place-items:center}
 .rv-clip .pl span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgb(29 43 70 / .35)}
 .rv-tall{aspect-ratio:9/16}
-.lee{display:grid;gap:1.5rem;align-items:center;max-width:820px;margin-inline:auto}
-.lee .rv-clip{max-width:340px;margin-inline:auto}
-@media (min-width:760px){.lee{grid-template-columns:340px 1fr;gap:3rem}}
+.rv-tall video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv-row{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.2rem 0 1rem;margin-top:1.6rem;-webkit-overflow-scrolling:touch}
+.rv-row figure{flex:0 0 min(39vw,210px);margin:0;scroll-snap-align:start}
+.rv-row figure:first-child{margin-left:auto}.rv-row figure:last-child{margin-right:auto}
+.rv-row figcaption{margin-top:.55rem;font-size:1rem;line-height:1.5}
+.rv-row figcaption b{display:block}
+.rv-row .pl span{width:52px;height:52px}
 </style>
 </head>
 <body>
@@ -328,6 +332,17 @@ button.rv-clip{cursor:pointer}
     <h2 class="center"><span class="nowrap">เพลงที่</span><span class="hl nowrap">คุณจะได้เล่น</span></h2>
     <p class="center sub">เริ่มจากเพลงพื้นฐานง่าย ๆ ก่อน แล้วไปต่อกับเพลงที่คุณรู้จักอีก 12 เพลง แตะที่เพลงเพื่อดูว่าเรียนจบแล้วจะเล่นได้แบบไหนครับ</p>
     <div class="songs" id="songList"></div>
+  </div>
+</section>
+
+<section id="student">
+  <div class="wrap">
+    <h2 class="center"><span class="nowrap">ฟังนักเรียน</span> <span class="hl nowrap">Basic Piano</span> <span class="nowrap">เล่น</span></h2>
+    <div class="rv-row" tabindex="0" role="region" aria-label="คลิปนักเรียน เลื่อนดูได้">
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/615016951409454/" data-title="พี่อู๊ด เล่น Right Here Waiting"><img src="/courses/reviews/aood.jpg" alt="พี่อู๊ด กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>พี่อู๊ด</b>Right Here Waiting</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/1758680232168962/" data-title="นักเรียน Basic Piano เล่น Canon"><img src="/courses/reviews/canon.jpg" alt="นักเรียน Basic Piano กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>นักเรียน Basic Piano</b>Canon</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/1555228269719286/" data-title="คุณ TongChai เล่น วาฬเกยตื้น"><img src="/courses/reviews/tongchai.jpg" alt="คุณ TongChai กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>คุณ TongChai</b>วาฬเกยตื้น</figcaption></figure>
+    </div>
   </div>
 </section>
 

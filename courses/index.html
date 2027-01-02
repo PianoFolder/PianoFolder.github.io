@@ -115,10 +115,13 @@ button.rv-clip{cursor:pointer}
 
 /* คลิปนักเรียนแนวตั้ง */
 .rv-tall{aspect-ratio:9/16}
-.rv-duo{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:620px;margin:2rem auto 0}
-.rv-duo figure,.story1 figure{margin:0}
-.rv-duo figcaption{margin-top:.6rem;font-size:1rem;line-height:1.5}
-.rv-duo figcaption b{display:block}
+.rv-row{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.2rem 0 1rem;margin-top:1.6rem;-webkit-overflow-scrolling:touch}
+.rv-row figure{flex:0 0 min(39vw,210px);margin:0;scroll-snap-align:start}
+.rv-row figure:first-child{margin-left:auto}.rv-row figure:last-child{margin-right:auto}
+.rv-row figcaption{margin-top:.55rem;font-size:1rem;line-height:1.5}
+.rv-row figcaption b{display:block}
+.rv-row .pl span{width:52px;height:52px}
+.story1 figure{margin:0}
 .rv-tall video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .story1{background:#1D2B46;color:#fff}
 .story1 h2{color:#fff}.story1 h2 em{font-style:normal;color:#F2D48A}
@@ -283,9 +286,14 @@ button.rv-clip{cursor:pointer}
       <figure><blockquote>คลิปอาจารย์สอนดีมากค่ะ ทำให้เล่นเพลงนี้ได้แบบง่ายกว่าที่คิดไว้เยอะเลยค่ะ</blockquote><figcaption>คุณ Mint</figcaption></figure>
       <figure><blockquote>สอนดีมากเลย พี่เริ่มจากไม่เป็นเลยเรียนจาก clip จนเล่นได้ค่ะ</blockquote><figcaption>คุณปุ้ม</figcaption></figure>
     </div>
-    <div class="rv-duo">
-      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/2309644459789771/" data-title="พี่หลีเล่น Endless Rain"><img src="/courses/reviews/lee-clip.jpg" alt="พี่หลีนั่งเล่นเปียโนในห้องที่มีโคมไฟและดอกกุหลาบแดง" width="508" height="903" loading="lazy"></div><figcaption><b>พี่หลี</b>Endless Rain</figcaption></figure>
-      <figure><div class="rv-clip rv-tall" data-mp4="/courses/reviews/petch.mp4" data-title="คุณเพชรส่งการบ้านเปียโน"><img src="/courses/reviews/petch-clip.jpg" alt="มือของคุณเพชรเล่นสองมือบนคีย์บอร์ด" width="540" height="960" loading="lazy"></div><figcaption><b>คุณเพชร</b>คลิปการบ้าน พ.ย. 2026</figcaption></figure>
+    <div class="rv-row" tabindex="0" role="region" aria-label="คลิปนักเรียน เลื่อนดูได้">
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/1457128156022103/" data-title="คุณเกรท เล่น Für Elise"><img src="/courses/reviews/great.jpg" alt="คุณเกรท กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>คุณเกรท</b>Für Elise</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/2309644459789771/" data-title="พี่หลี เล่น Endless Rain"><img src="/courses/reviews/lee-clip.jpg" alt="พี่หลี กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>พี่หลี</b>Endless Rain</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-mp4="/courses/reviews/ying.mp4" data-title="พี่หญิง เล่น Yesterday Once More"><img src="/courses/reviews/ying.jpg" alt="พี่หญิง กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>พี่หญิง</b>Yesterday Once More</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-mp4="/courses/reviews/nueng.mp4" data-title="คุณ Nueng เล่น Für Elise"><img src="/courses/reviews/nueng.jpg" alt="คุณ Nueng กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>คุณ Nueng</b>Für Elise</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-mp4="/courses/reviews/petch.mp4" data-title="คุณเพชร เล่น คลิปการบ้าน"><img src="/courses/reviews/petch-clip.jpg" alt="คุณเพชร กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>คุณเพชร</b>คลิปการบ้าน</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-mp4="/courses/reviews/palm.mp4" data-title="คุณ Palmmoy เล่น คลิปการบ้าน"><img src="/courses/reviews/palm.jpg" alt="คุณ Palmmoy กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>คุณ Palmmoy</b>คลิปการบ้าน</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-mp4="/courses/reviews/stkb.mp4" data-title="คุณ STKB เล่น คลิปการบ้าน"><img src="/courses/reviews/stkb.jpg" alt="คุณ STKB กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>คุณ STKB</b>คลิปการบ้าน</figcaption></figure>
     </div>
   </div>
 </section>
@@ -303,6 +311,7 @@ button.rv-clip{cursor:pointer}
           <li><small>ธ.ค. 2024</small><b>เริ่มเรียน ยังไม่รู้จักโน้ต</b></li>
           <li><small>10 ม.ค. 2025</small><b>เล่นเป็นเพลงได้ทั้งสองมือ</b></li>
           <li><small>ม.ค. 2026</small><b>เล่นเพลง ความรัก ได้เต็มเพลง</b></li>
+          <li><small>ส.ค. 2026</small><b>เล่นเพลง คู่กรรม จบเพลง</b></li>
           <li><small>วันนี้</small><b>เล่นครบทุกเพลงใน เปียโนเพลงไทยอมตะ 1 และ 2</b></li>
         </ol>
         <a class="btn" id="toyAsk" href="https://lin.ee/Nd6pxlW" target="_blank" rel="noopener">ถามเรื่องคอร์สเพลงไทยอมตะ</a>
@@ -311,7 +320,18 @@ button.rv-clip{cursor:pointer}
   </div>
 </section>
 
-<section>
+<section id="amata">
+  <div class="wrap">
+    <h2 class="center" style="font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem)"><span class="nowrap">ฟังนักเรียนเล่น</span><span class="hl nowrap">เพลงไทยอมตะ</span></h2>
+    <div class="rv-row" tabindex="0" role="region" aria-label="คลิปนักเรียน เลื่อนดูได้">
+      <figure><div class="rv-clip rv-tall" data-mp4="/courses/reviews/toy-khu.mp4" data-title="พี่ตอย เล่น คู่กรรม"><img src="/courses/reviews/toy-khu.jpg" alt="พี่ตอย กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>พี่ตอย</b>คู่กรรม</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/1857169901622274/" data-title="นักเรียนคอร์สไทยอมตะ 1 เล่น สายชล"><img src="/courses/reviews/saichon.jpg" alt="นักเรียนคอร์สไทยอมตะ 1 กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>นักเรียนคอร์สไทยอมตะ 1</b>สายชล</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/2090593539005990/" data-title="นักเรียนคอร์สไทยอมตะ 1 เล่น ความในใจ"><img src="/courses/reviews/nainai.jpg" alt="นักเรียนคอร์สไทยอมตะ 1 กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>นักเรียนคอร์สไทยอมตะ 1</b>ความในใจ</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
   <div class="wrap every">
     <h2 class="center" style="font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem)"><span class="nowrap">ทุกคอร์สของครูแฟ้ม</span> <span class="hl nowrap">ได้มากกว่าคลิปสอน</span></h2>
     <ul>
